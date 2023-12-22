@@ -5,10 +5,7 @@ using UnityEngine;
 public class WatchMenuScript : MonoBehaviour
 {
     public GameObject _menuCanvas;
-    private Vector3 _posDiff;
-    private Vector3 _rotDiff;
-    private Vector3 _refPos = new Vector3(0, 1, 0);
-    private Vector3 _refRot = new Vector3(-11, 81, -118);
+    public Transform _headTf;
 
 
     // Start is called before the first frame update
@@ -20,13 +17,13 @@ public class WatchMenuScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        _posDiff = transform.position - _refPos;
-        _rotDiff = transform.eulerAngles - _refRot;
-        Debug.Log(_posDiff.magnitude + " " + _rotDiff.magnitude);
-        if (_posDiff.magnitude <= 33 && _rotDiff.magnitude <= 400)
+        Vector3 vectFromMain = (transform.up - transform.right).normalized;
+        Vector3 mainToHead = (_headTf.position - transform.position).normalized;
+        if(Vector3.Dot(vectFromMain, mainToHead) > 0.9 && Vector3.Dot(transform.forward, _headTf.right) > 0.9)
         {
             _menuCanvas.SetActive(true);
-        } else
+        }
+        else
         {
             _menuCanvas.SetActive(false);
         }

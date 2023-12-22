@@ -372,12 +372,13 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 202364687}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7bd724b8cf94a8948a9a258f49173dc2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _menuCanvas: {fileID: 8022136870017580474}
+  _headTf: {fileID: 1767192434}
 --- !u!1 &1670256624
 GameObject:
   m_ObjectHideFlags: 0
