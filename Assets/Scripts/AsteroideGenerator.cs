@@ -47,6 +47,7 @@ public class AsteroideGenerator : MonoBehaviour
                 break;
             case 1: 
                 _currAsteroid.GetComponent<Asteroide>()._baseScale = Random.Range(15.0f, 20);
+                _currAsteroid.tag = "Minable";
                 break;
         }
     }
