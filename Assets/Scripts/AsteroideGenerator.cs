@@ -34,7 +34,7 @@ public class AsteroideGenerator : MonoBehaviour
         _tfSpawner.rotation = Quaternion.LookRotation(_pointVisee - _tfSpawner.position); //regarde vers _pointVisee
         _currAsteroid = Instantiate(_asteroid,_tfSpawner);
         _rbcurrAsteroid = _currAsteroid.GetComponent<Rigidbody>();
-        _currAsteroid.GetComponent<Transform>().parent = _myTf;
+        _currAsteroid.GetComponent<Transform>().SetParent(_myTf);
         _vitesse = (Random.value / 2.0f + 0.2f) * _maxVitesse;
         _rbcurrAsteroid.AddForce(Vector3.Normalize(_pointVisee - _tfSpawner.position)*_vitesse);
         torque = new Vector3(Random.Range(0, 2.0f), Random.Range(0, 2.0f), Random.Range(0, 2.0f));
