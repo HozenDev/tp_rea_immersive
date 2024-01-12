@@ -5,30 +5,26 @@ using UnityEngine;
 public class VaisseauController : MonoBehaviour
 {
     Transform _tf;
-    Vector3 _rotation;
-    float _translation;
+    float _rotation1;
+    float _rotation2;
+    Vector3 _rot;
     //bool _moving;
-    Transform _persoTf;
-    Transform _persoParent;
+    Transform _tfSpaceship;
 
     // Start is called before the first frame update
     void Start()
     {
         _tf = GetComponent<Transform>();
-        _persoTf = GameObject.Find("XR Origin Preconfigured").GetComponent<Transform>();
-        _persoParent = _persoTf.parent;
+        _tfSpaceship = GameObject.Find("spaceShip").GetComponent<Transform>();
+        _rot = new Vector3();
 
-        _rotation = new Vector3(0, 0, 0);
-        _translation = 0;
-
-        _persoTf.SetParent(_tf);
+        //_persoTf.SetParent(_tf);
     }
 
     // Update is called once per frame
     void Update()
     {
-        _tf.Rotate(_rotation);
-        _tf.Translate(Vector3.forward * _translation);
+        _tf.Rotate(_rot);
     }
 
     /// <summary>
@@ -37,7 +33,7 @@ public class VaisseauController : MonoBehaviour
     /// <param name="x">The joystick's X value</param>
     public void OnJoystickValueChangeX(float x)
     {
-        _rotation.y = x;
+        _rot.y = x;
     }
 
     /// <summary>
@@ -46,6 +42,6 @@ public class VaisseauController : MonoBehaviour
     /// <param name="y">The joystick's Y value</param>
     public void OnJoystickValueChangeY(float y)
     {
-        _translation = y;
+        _rot.x = y;
     }
 }
