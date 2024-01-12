@@ -35,7 +35,7 @@ public class asteroideMining : MonoBehaviour
 
             for (int go = 0; go < _rayons.Count; go++)
             {
-                _rayons[go].GetComponent<LineRenderer>().SetPosition(0, GetComponent<Transform>().position + Vector3.forward * 48 + Vector3.down * 2);
+                _rayons[go].GetComponent<LineRenderer>().SetPosition(0, GetComponent<Transform>().position + Vector3.forward*215 + Vector3.down * 2);
                 _rayons[go].GetComponent<LineRenderer>().SetPosition(1, _enteredAste[go].GetComponent<Transform>().position);
             }
         }
@@ -54,7 +54,7 @@ public class asteroideMining : MonoBehaviour
             _enteredAste.Add(other.gameObject);
 
             GameObject justCreated = Instantiate(_objetRayon, GetComponent<Transform>().position, Quaternion.identity);
-            justCreated.GetComponent<Renderer>().material.SetColor("_Color", Color.cyan);
+            //justCreated.GetComponent<Renderer>().material.SetColor("_Color", Color.cyan);
             _rayons.Add(justCreated);
 
         }
