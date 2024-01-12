@@ -1,0 +1,34 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace UnityEngine.XR.Content.Interaction
+{
+
+    public class WatchMenuHandler : MonoBehaviour
+    {
+        LocomotionManager _locManager;
+
+        // Start is called before the first frame update
+        void Start()
+        {
+            _locManager = GetComponent<LocomotionManager>();
+        }
+
+        // Update is called once per frame
+        void Update()
+        {
+
+        }
+
+        public void toggleSnapTurn(bool snap)
+        {
+            _locManager.rightHandTurnStyle = snap ? LocomotionManager.TurnStyle.Snap : LocomotionManager.TurnStyle.Smooth;
+        }
+
+        public void QuitGame()
+        {
+            Application.Quit();
+        }
+    }
+}
