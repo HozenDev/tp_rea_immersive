@@ -130,6 +130,7 @@ MonoBehaviour:
   _tfAsteroidGenerator: {fileID: 0}
   _myTf: {fileID: 0}
   _vitesse: 0
+  _asteroideGenerator: {fileID: 0}
   _baseScale: 0
   _scale1: 0
   _scale2: 0
