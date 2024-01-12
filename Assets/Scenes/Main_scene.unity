@@ -882,13 +882,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8625810165347657313, guid: 87f046740a8469f469b3dffd9074fb19,
         type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 13.543
+      objectReference: {fileID: 0}
+    - target: {fileID: 8625810165347657313, guid: 87f046740a8469f469b3dffd9074fb19,
+        type: 3}
       propertyPath: m_LocalPosition.y
       value: 10.6829
       objectReference: {fileID: 0}
     - target: {fileID: 8625810165347657313, guid: 87f046740a8469f469b3dffd9074fb19,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -41.29
+      value: -36.903
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
