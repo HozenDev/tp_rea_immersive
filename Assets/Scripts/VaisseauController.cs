@@ -5,8 +5,9 @@ using UnityEngine;
 public class VaisseauController : MonoBehaviour
 {
     Transform _tf;
-    float _rotation;
-    float _translation;
+    float _rotation1;
+    float _rotation2;
+    Vector3 _rot;
     //bool _moving;
     Transform _tfSpaceship;
 
@@ -15,9 +16,7 @@ public class VaisseauController : MonoBehaviour
     {
         _tf = GetComponent<Transform>();
         _tfSpaceship = GameObject.Find("spaceShip").GetComponent<Transform>();
-
-        _rotation = 0;
-        _translation = 0;
+        _rot = new Vector3();
 
         //_persoTf.SetParent(_tf);
     }
@@ -25,8 +24,7 @@ public class VaisseauController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-       // _tf.RotateAround(_translation, Vector3.up, _rotation);
-        _tf.Translate(_tfSpaceship.forward * _translation);
+        _tf.Rotate(_rot);
     }
 
     /// <summary>
@@ -35,7 +33,7 @@ public class VaisseauController : MonoBehaviour
     /// <param name="x">The joystick's X value</param>
     public void OnJoystickValueChangeX(float x)
     {
-        _rotation = x;
+        _rot.y = x;
     }
 
     /// <summary>
@@ -44,6 +42,6 @@ public class VaisseauController : MonoBehaviour
     /// <param name="y">The joystick's Y value</param>
     public void OnJoystickValueChangeY(float y)
     {
-        _translation = y;
+        _rot.x = y;
     }
 }
