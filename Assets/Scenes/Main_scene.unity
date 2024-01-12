@@ -790,45 +790,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1210494081503690984, guid: 87f046740a8469f469b3dffd9074fb19,
-        type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -29.8
-      objectReference: {fileID: 0}
     - target: {fileID: 4066823853442717482, guid: 87f046740a8469f469b3dffd9074fb19,
         type: 3}
       propertyPath: m_Name
       value: spaceShip
-      objectReference: {fileID: 0}
-    - target: {fileID: 4329836755301971080, guid: 87f046740a8469f469b3dffd9074fb19,
-        type: 3}
-      propertyPath: m_Size.x
-      value: 1.9335182
-      objectReference: {fileID: 0}
-    - target: {fileID: 4329836755301971080, guid: 87f046740a8469f469b3dffd9074fb19,
-        type: 3}
-      propertyPath: m_Size.z
-      value: 0.8227701
-      objectReference: {fileID: 0}
-    - target: {fileID: 4329836755301971080, guid: 87f046740a8469f469b3dffd9074fb19,
-        type: 3}
-      propertyPath: m_Center.x
-      value: -0.023242047
-      objectReference: {fileID: 0}
-    - target: {fileID: 4329836755301971080, guid: 87f046740a8469f469b3dffd9074fb19,
-        type: 3}
-      propertyPath: m_Center.z
-      value: 0.06700277
-      objectReference: {fileID: 0}
-    - target: {fileID: 7289704254212196965, guid: 87f046740a8469f469b3dffd9074fb19,
-        type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 47.7
-      objectReference: {fileID: 0}
-    - target: {fileID: 7289704254212196965, guid: 87f046740a8469f469b3dffd9074fb19,
-        type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 13.53
       objectReference: {fileID: 0}
     - target: {fileID: 8547185999021241678, guid: 87f046740a8469f469b3dffd9074fb19,
         type: 3}
@@ -881,8 +846,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 5324224511380057148, guid: 87f046740a8469f469b3dffd9074fb19, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 87f046740a8469f469b3dffd9074fb19, type: 3}
