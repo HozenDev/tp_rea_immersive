@@ -132,7 +132,7 @@ MonoBehaviour:
   _target: {fileID: 0}
   m_ProjectilePrefab: {fileID: 1865037574474953684, guid: d26ac2073b79017408e6cee6b4565216,
     type: 3}
-  m_LaunchSpeed: 1000
+  m_LaunchSpeed: 200
   _life: 1
   _damage: 0
   _probaAttack: 1
