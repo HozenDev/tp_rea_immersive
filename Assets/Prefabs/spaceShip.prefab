@@ -646,6 +646,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _tempsDeMinageDeLingot: 5
+  _objetRayon: {fileID: 8944517523276771845, guid: c538b98e340c9d14596409861813476c,
+    type: 3}
 --- !u!1 &4871842419666840064
 GameObject:
   m_ObjectHideFlags: 0
@@ -2557,17 +2559,17 @@ PrefabInstance:
     - target: {fileID: 209068324170568505, guid: f987e56f5c36e264e888555e47dec1bc,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 13.733001
+      value: 13.543
       objectReference: {fileID: 0}
     - target: {fileID: 209068324170568505, guid: f987e56f5c36e264e888555e47dec1bc,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 9.74
+      value: 10.6829
       objectReference: {fileID: 0}
     - target: {fileID: 209068324170568505, guid: f987e56f5c36e264e888555e47dec1bc,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -41.629997
+      value: -36.903
       objectReference: {fileID: 0}
     - target: {fileID: 209068324170568505, guid: f987e56f5c36e264e888555e47dec1bc,
         type: 3}
