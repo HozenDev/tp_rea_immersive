@@ -23,11 +23,10 @@ public class EnemySpaceshipGenerator : MonoBehaviour
     {
         if (_currentNumberOfSpaceship < _maxEnemies) // verify to create an ennemy spaceship
         {
-            EnemySpaceship es = Instantiate(_enemySpaceship, _generatorTransform);
-            Transform es_t = es.GetComponent<Transform>();
-            es_t.Translate(Random.Range(-200, 200), Random.Range(0, 200), -_distanceFromMainSpaceship + Random.Range(1, 10));
-            es_t.LookAt(_targetTransform);
-            es._target = GameObject.Find(_target.name);
+            EnemySpaceship es = Instantiate(_enemySpaceship, _generatorTransform.position, _generatorTransform.rotation);
+        
+            es.Init(_target, _distanceFromMainSpaceship);
+
             _listOfEnemies.Add(es);
             _currentNumberOfSpaceship++;
         }

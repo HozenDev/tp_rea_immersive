@@ -1,35 +1,31 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class EnemySpaceship : MonoBehaviour
 {
-    private Transform _spaceshipTransform;
-    private GameObject _spaceship;
-
     public GameObject _target;
+
     private Transform _targetTransform;
+    private Transform _tf;
+    private Transform _tfForRotation;
 
-    [SerializeField]
-    [Tooltip("The projectile that's created")]
-    public GameObject m_ProjectilePrefab = null;
-
-    [Tooltip("The point that the project is created")]
-    private Transform m_StartPoint = null;
-
-    [SerializeField]
-    [Tooltip("The speed at which the projectile is launched")]
-    public float m_LaunchSpeed = 300.0f;
+    public LaserCollider _laserPrefab = null;
+    private LaserCollider _laserbeam;
 
     public int _life;
     public int _damage;
 
-    private GameObject _laserbeam;
-    private Transform _laserbeamTransform;
-
     public int _probaAttack = 1; // pourcentage de chance d'attaquer
 
-    public float _moveSpeed = 1.0f;
+    public float _moveSpeed = 100f;
+    public float _rotationSpeed = 100f;
+    private float _moveXDirection;
+
+    public float _attackDelay = 5f;
+
+    public float _distanceFromMainSpaceship = 1000.0f;
 
     public bool isDead()
     {
@@ -43,21 +39,27 @@ public class EnemySpaceship : MonoBehaviour
 
     IEnumerator Attack()
     {
-        if (_laserbeam == null)
+        while (true)
         {
-            int rand = Random.Range(0, 100);
-            if (rand < _probaAttack)
+            if (_laserbeam == null)
             {
-                Debug.Log("Attack(): " + rand);
-                _laserbeam = Instantiate(m_ProjectilePrefab, m_StartPoint.position, m_StartPoint.rotation, null);
-                _laserbeamTransform = _laserbeam.GetComponent<Transform>();
-                _laserbeamTransform.LookAt(_targetTransform);
-                _laserbeamTransform.Rotate(new Vector3(90, 0, 0));
-                //_laserbeamTransform.rotation = Quaternion.LookRotation(_targetTransform.TransformPoint(_targetTransform.position) - _laserbeamTransform.TransformPoint(_laserbeamTransform.position),Vector3.up);
-                yield return new WaitForSeconds(3);
+                _laserbeam = Instantiate(_laserPrefab, _tf.position, _tf.rotation, null);
+                _laserbeam.Init(gameObject, _target);
+
+                yield return new WaitForSeconds(_attackDelay);
             }
+            yield return null;
         }
-        
+    }
+
+    public void InitRandomDirections()
+    {
+        int rand = Random.Range(0, 100);
+        if (rand < 33) _moveXDirection = -1;
+        else if (rand < 66) _moveXDirection = 1;
+        else _moveXDirection = 0;
+
+        _moveSpeed = Random.Range(0.8f * _moveSpeed, 1.2f * _moveSpeed);
     }
 
     public void Destroy()
@@ -65,45 +67,62 @@ public class EnemySpaceship : MonoBehaviour
         // destroy this spaceship from the scene
     }
 
-    public void Create()
+    public void Init(GameObject target, float distanceFromMainSpaceship)
     {
-        // create the spaceship and appear in the scene
+        // Init the spaceship and appear in the scene
+        _life = 100;
+        _damage = 5;
+
+        _tf = GetComponent<Transform>();
+        _tfForRotation = _tf.GetChild(0);
+
+        _target = GameObject.Find(target.name);
+        _target.TryGetComponent<Transform>(out _targetTransform);
+
+        _distanceFromMainSpaceship = distanceFromMainSpaceship + Random.Range(0, 100);
+        _tf.Translate(Random.Range(-200, 200), Random.Range(0, 200), -_distanceFromMainSpaceship);
+        _tf.LookAt(_targetTransform);
+
+        _rotationSpeed = Random.Range(0.8f * _rotationSpeed, 1.2f * _rotationSpeed);
+
+        InitRandomDirections();
+        StartCoroutine(Attack());
     }
 
     public void Move()
     {
         // move the spaceship
-        transform.LookAt(_targetTransform);
+        _tf.LookAt(_targetTransform);
+        _tf.Translate(_moveXDirection * _moveSpeed * Time.deltaTime, 0, 0);
 
-        transform.Translate(_moveSpeed*Time.deltaTime, 0, 0);
+        float error = 10f;
+        float distance = Vector3.Distance(_tf.position, _targetTransform.position);
+
+        if (distance > _distanceFromMainSpaceship + error)
+        {
+            _tf.Translate(0, 0, Mathf.Abs(distance - _distanceFromMainSpaceship));
+        }
+        else if (distance < _distanceFromMainSpaceship - error)
+        {
+            _tf.Translate(0, 0, -Mathf.Abs(distance - _distanceFromMainSpaceship));
+        }
+    }
+
+    private void SpaceshipAnimation()
+    {
+        _tfForRotation.Rotate(0, _rotationSpeed * Time.deltaTime, 0);
     }
 
     // Start is called before the first frame update
     void Start()
     {
-        _life = 100;
-        _damage = 5;
-        _spaceship = GetComponent<GameObject>();
-        _spaceshipTransform = GetComponent<Transform>();
 
-        m_StartPoint = transform;
-
-        _target.TryGetComponent<Transform>(out _targetTransform);
-    }
-
-    void UpdateLaserBeam()
-    {
-        if (_laserbeam != null) {
-            float step = m_LaunchSpeed * Time.deltaTime;
-            _laserbeamTransform.position = Vector3.MoveTowards(_laserbeamTransform.position, _targetTransform.position, step);
-        }
     }
 
     // Update is called once per frame
     void Update()
     {
         Move();
-        StartCoroutine(Attack());
-        UpdateLaserBeam();
+        SpaceshipAnimation();
     }
 }

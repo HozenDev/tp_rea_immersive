@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5374365076358303188}
   - component: {fileID: 4060880358429140759}
   - component: {fileID: 1847274661782147282}
+  - component: {fileID: 1373494949191122328}
   m_Layer: 0
   m_Name: UFO_body
   m_TagString: Untagged
@@ -61,8 +62,8 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 1163387714109618149, guid: a7fc2ddff5fda6540ab0ca70f7f1dfb7, type: 3}
-  - {fileID: 2281867096834613631, guid: a7fc2ddff5fda6540ab0ca70f7f1dfb7, type: 3}
+  - {fileID: 2100000, guid: 97c04f88c1599d643878342ff0c52ef0, type: 2}
+  - {fileID: 2100000, guid: ef5fbdfe2f9c7644c84e1a5874671ccf, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -84,6 +85,28 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &1373494949191122328
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 813153486491474883}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 8683626548517001181, guid: a7fc2ddff5fda6540ab0ca70f7f1dfb7, type: 3}
 --- !u!1 &6181406368769747057
 GameObject:
   m_ObjectHideFlags: 0
@@ -94,6 +117,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3584378138646366499}
   - component: {fileID: 957257768309056806}
+  - component: {fileID: 6927342677132500867}
   m_Layer: 0
   m_Name: EnemySpaceship
   m_TagString: Untagged
@@ -130,13 +154,42 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _target: {fileID: 0}
-  m_ProjectilePrefab: {fileID: 1865037574474953684, guid: d26ac2073b79017408e6cee6b4565216,
+  _laserPrefab: {fileID: 3875426782159407531, guid: d26ac2073b79017408e6cee6b4565216,
     type: 3}
-  m_LaunchSpeed: 200
-  _life: 1
+  _life: 0
   _damage: 0
   _probaAttack: 1
   _moveSpeed: 100
+  _rotationSpeed: 100
+  _attackDelay: 5
+  _distanceFromMainSpaceship: 1000
+--- !u!54 &6927342677132500867
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6181406368769747057}
+  serializedVersion: 4
+  m_Mass: 0.0000001
+  m_Drag: 0
+  m_AngularDrag: 0
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1 &7353540208807410917
 GameObject:
   m_ObjectHideFlags: 0
@@ -181,6 +234,7 @@ GameObject:
   - component: {fileID: 1519063487743266736}
   - component: {fileID: 7295733952331834161}
   - component: {fileID: 6443073950492126903}
+  - component: {fileID: 7236690513163271777}
   m_Layer: 0
   m_Name: UFO_cockpit
   m_TagString: Untagged
@@ -231,7 +285,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 1163387714109618149, guid: a7fc2ddff5fda6540ab0ca70f7f1dfb7, type: 3}
+  - {fileID: 2100000, guid: 45c5ad0e8905a26429dbbaecd4c69c72, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -253,3 +307,25 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &7236690513163271777
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7779058877006179481}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 8269849218835344742, guid: a7fc2ddff5fda6540ab0ca70f7f1dfb7, type: 3}
