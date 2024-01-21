@@ -848,6 +848,26 @@ PrefabInstance:
       propertyPath: _rightTriggerAction.m_Action.m_Name
       value: Right Trigger
       objectReference: {fileID: 0}
+    - target: {fileID: 3789825981308492578, guid: 87f046740a8469f469b3dffd9074fb19,
+        type: 3}
+      propertyPath: m_LocalScale.x
+      value: 300
+      objectReference: {fileID: 0}
+    - target: {fileID: 3789825981308492578, guid: 87f046740a8469f469b3dffd9074fb19,
+        type: 3}
+      propertyPath: m_LocalScale.y
+      value: 400
+      objectReference: {fileID: 0}
+    - target: {fileID: 3789825981308492578, guid: 87f046740a8469f469b3dffd9074fb19,
+        type: 3}
+      propertyPath: m_LocalScale.z
+      value: 300
+      objectReference: {fileID: 0}
+    - target: {fileID: 3789825981308492578, guid: 87f046740a8469f469b3dffd9074fb19,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -256.7
+      objectReference: {fileID: 0}
     - target: {fileID: 4066823853442717482, guid: 87f046740a8469f469b3dffd9074fb19,
         type: 3}
       propertyPath: m_Name
