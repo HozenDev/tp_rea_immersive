@@ -49,5 +49,5 @@ MonoBehaviour:
   _target: {fileID: 1117271810521919423, guid: f78c4d369fffedf4aa11c9794a18b775, type: 3}
   _maxEnemies: 3
   _destroyDelay: 1
-  _createDelay: 0.5
+  _createDelay: 60
   _distanceFromMainSpaceship: 300

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class EnemySpaceship : MonoBehaviour
+public class EnemySpaceship : MonoBehaviour, IDestructable
 {
     public GameObject _target;
 
@@ -14,8 +14,8 @@ public class EnemySpaceship : MonoBehaviour
     public LaserCollider _laserPrefab = null;
     private LaserCollider _laserbeam;
 
-    public int _life;
-    public int _damage;
+    public int _life = 10;
+    public int _damage = 1;
 
     public int _probaAttack = 1; // pourcentage de chance d'attaquer
 
@@ -29,7 +29,7 @@ public class EnemySpaceship : MonoBehaviour
 
     public bool isDead()
     {
-        return (_life == 0);
+        return (_life <= 0);
     }
 
     public void Move(Vector3 direction)
@@ -43,8 +43,8 @@ public class EnemySpaceship : MonoBehaviour
         {
             if (_laserbeam == null)
             {
-                _laserbeam = Instantiate(_laserPrefab, _tf.position, _tf.rotation, null);
-                _laserbeam.Init(gameObject, _target);
+                _laserbeam = Instantiate(_laserPrefab, _tf.position, _tf.rotation, _tf.parent);
+                _laserbeam.Init(gameObject, _target, _damage, true);
 
                 yield return new WaitForSeconds(_attackDelay);
             }
@@ -62,17 +62,27 @@ public class EnemySpaceship : MonoBehaviour
         _moveSpeed = Random.Range(0.8f * _moveSpeed, 1.2f * _moveSpeed);
     }
 
-    public void Destroy()
+    public void IDestroy()
     {
-        // destroy this spaceship from the scene
+        /*
+        if (_life == 0)
+        {
+            // destroy this spaceship from the scene
+            Destroy(gameObject);
+        }
+        */
+
+        // Destroy handle in generator
+    }
+
+    public void IHit(float damage)
+    {
+        _life -= (int) damage;
     }
 
     public void Init(GameObject target, float distanceFromMainSpaceship)
     {
         // Init the spaceship and appear in the scene
-        _life = 100;
-        _damage = 5;
-
         _tf = GetComponent<Transform>();
         _tfForRotation = _tf.GetChild(0);
 
@@ -95,7 +105,7 @@ public class EnemySpaceship : MonoBehaviour
         _tf.LookAt(_targetTransform);
         _tf.Translate(_moveXDirection * _moveSpeed * Time.deltaTime, 0, 0);
 
-        float error = 10f;
+        float error = 2f;
         float distance = Vector3.Distance(_tf.position, _targetTransform.position);
 
         if (distance > _distanceFromMainSpaceship + error)

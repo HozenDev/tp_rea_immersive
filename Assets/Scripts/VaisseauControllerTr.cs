@@ -4,13 +4,16 @@ using UnityEngine;
 
 public class VaisseauControllerTr : MonoBehaviour
 {
-    Transform _tf;
+    private Transform _tf;
+    private Transform _spaceship;
+
     float _translation;
 
     // Start is called before the first frame update
     void Start()
     {
         _tf = GetComponent<Transform>();
+        //_spaceship = GameObject.Find("spaceShip").GetComponent<Transform>();
 
         _translation = 0;
 
@@ -20,7 +23,7 @@ public class VaisseauControllerTr : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        _tf.Translate(_tf.forward * _translation);
+        _tf.Translate(Vector3.forward * _translation, Space.World);
     }
 
 

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class EnemySpaceshipGenerator : MonoBehaviour
@@ -23,7 +24,7 @@ public class EnemySpaceshipGenerator : MonoBehaviour
     {
         if (_currentNumberOfSpaceship < _maxEnemies) // verify to create an ennemy spaceship
         {
-            EnemySpaceship es = Instantiate(_enemySpaceship, _generatorTransform.position, _generatorTransform.rotation);
+            EnemySpaceship es = Instantiate(_enemySpaceship, _generatorTransform.position, _generatorTransform.rotation, _generatorTransform.parent);
         
             es.Init(_target, _distanceFromMainSpaceship);
 
@@ -34,12 +35,16 @@ public class EnemySpaceshipGenerator : MonoBehaviour
 
     public void DestroyEnemySpaceship()
     {
-        foreach(EnemySpaceship es in _listOfEnemies)
+        foreach(EnemySpaceship es in _listOfEnemies.ToList())
         {
             if (es.isDead())
             {
                 _listOfEnemies.Remove(es);
+                Destroy(es.gameObject);
+                
                 _currentNumberOfSpaceship--;
+
+                Debug.Log("Ennemi abbatue !");
             }
         }
     }
