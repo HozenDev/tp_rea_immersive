@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.010198556, g: 0.010311261, b: 0.013319679, a: 1}
+  m_IndirectSpecularColor: {r: 0.009062093, g: 0.00768274, b: 0.010154888, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -873,6 +873,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: spaceShip
       objectReference: {fileID: 0}
+    - target: {fileID: 6102832557717552185, guid: 87f046740a8469f469b3dffd9074fb19,
+        type: 3}
+      propertyPath: _goldStock
+      value: 
+      objectReference: {fileID: 1560626483}
     - target: {fileID: 6148714536600540219, guid: 87f046740a8469f469b3dffd9074fb19,
         type: 3}
       propertyPath: m_Type
@@ -1079,6 +1084,96 @@ Transform:
   m_Children: []
   m_Father: {fileID: 694937073}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1560626482
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2069285985368386300, guid: 29501a8edc1ea9241a41b613961df491,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 37.089725
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069285985368386300, guid: 29501a8edc1ea9241a41b613961df491,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.9390532
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069285985368386300, guid: 29501a8edc1ea9241a41b613961df491,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 3.0826883
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069285985368386300, guid: 29501a8edc1ea9241a41b613961df491,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069285985368386300, guid: 29501a8edc1ea9241a41b613961df491,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069285985368386300, guid: 29501a8edc1ea9241a41b613961df491,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069285985368386300, guid: 29501a8edc1ea9241a41b613961df491,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069285985368386300, guid: 29501a8edc1ea9241a41b613961df491,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069285985368386300, guid: 29501a8edc1ea9241a41b613961df491,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069285985368386300, guid: 29501a8edc1ea9241a41b613961df491,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3146763407786214286, guid: 29501a8edc1ea9241a41b613961df491,
+        type: 3}
+      propertyPath: m_Name
+      value: GoldPallette
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3146763407786214286, guid: 29501a8edc1ea9241a41b613961df491,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1560626484}
+  m_SourcePrefab: {fileID: 100100000, guid: 29501a8edc1ea9241a41b613961df491, type: 3}
+--- !u!1 &1560626483 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3146763407786214286, guid: 29501a8edc1ea9241a41b613961df491,
+    type: 3}
+  m_PrefabInstance: {fileID: 1560626482}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1560626484
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1560626483}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e39d18ee4b7ebb841aaed12d2dbb0f81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1774472687
 GameObject:
   m_ObjectHideFlags: 0
@@ -1339,3 +1434,4 @@ SceneRoots:
   - {fileID: 1919504824}
   - {fileID: 1774472689}
   - {fileID: 889960942}
+  - {fileID: 1560626482}

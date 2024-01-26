@@ -250,6 +250,59 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1.7265549}
   m_Center: {x: -3.909335e-10, y: 0, z: -0.17604102}
+--- !u!1 &1303056954144511009
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3164022671496259915}
+  - component: {fileID: 1938351173424313534}
+  m_Layer: 0
+  m_Name: ColliderEntreesalleTribord
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3164022671496259915
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1303056954144511009}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 52.685, y: 13.5, z: 18.055191}
+  m_LocalScale: {x: 6.73665, y: 1, z: 6.48247}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 416970061467425438}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &1938351173424313534
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1303056954144511009}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.3595785, y: 1, z: 0.29557052}
+  m_Center: {x: -0.21001051, y: 0, z: -0.31263095}
 --- !u!1 &1437143168067934689
 GameObject:
   m_ObjectHideFlags: 0
@@ -494,8 +547,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.7526202, y: 1, z: 1.9829109}
-  m_Center: {x: -0.39502344, y: 0, z: -0.21015887}
+  m_Size: {x: 1.3334221, y: 1, z: 1.4444737}
+  m_Center: {x: -0.28870514, y: 0, z: -0.31370962}
 --- !u!1 &4066823853442717482
 GameObject:
   m_ObjectHideFlags: 0
@@ -1479,6 +1532,7 @@ Transform:
   - {fileID: 4940776626080748693}
   - {fileID: 7576988184857969385}
   - {fileID: 1101657397006677424}
+  - {fileID: 3164022671496259915}
   m_Father: {fileID: 1210494081503690984}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &9208960095192573420
