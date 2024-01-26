@@ -34,9 +34,9 @@ public class VaisseauControllerRot : MonoBehaviour
         _rotatedX += moveX;
         _rotatedZ += moveZ;
 
-        GameObject.Find("spaceShip").GetComponent<Transform>().Rotate(Vector3.up * -moveX, Space.World);
+        //GameObject.Find("spaceShip").GetComponent<Transform>().Rotate(Vector3.up * -moveX, Space.World);
         //GameObject.Find("Complete XR Origin").GetComponent<Transform>().Rotate(Vector3.up * moveX, Space.World);
-        //_tf.Rotate(Vector3.up * moveX, Space.World);
+        _tf.Rotate(Vector3.up * moveX, Space.World);
         _tf.Rotate(Vector3.right * moveZ, Space.World);
 
         //_skb.SetFloat("_UVSec", _rotated);
