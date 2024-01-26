@@ -34,7 +34,7 @@ public class AsteroideGenerator : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        _densite = 0.001f;
+        _densite = 0.000001f;
         _myTf = GetComponent<Transform>();
         _tfWorld = GameObject.Find("World").GetComponent<Transform>();
     _distApparition = 500.0f;
@@ -43,7 +43,7 @@ public class AsteroideGenerator : MonoBehaviour
         _nbAsteroide = 0;
         _nbAsteroideG = 0;
         _nbMaxAsteroide =  4.0f * math.PI / 3.0f * _distApparition * _distApparition * _distApparition * _densite;
-        _maxVitesse = 100.0f; //*100 pour vitesse accelere
+        _maxVitesse = 1000.0f; //*100 pour vitesse accelere
         probaGold = 0.5f;
     }
     void GenerateOneAsteroid(int size)

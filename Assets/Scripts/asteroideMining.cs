@@ -1,13 +1,13 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 public class asteroideMining : MonoBehaviour
 {
     public float _tempsDeMinageDeLingot = 5.0f;
     public GameObject _objetRayon;
+    public GameObject _goldStock;
 
 
     private List<GameObject> _enteredAste;
@@ -29,13 +29,14 @@ public class asteroideMining : MonoBehaviour
             if (_timeBeforeNext - Time.deltaTime < 0)
             {
                 _timeBeforeNext = _tempsDeMinageDeLingot;
-                Debug.Log("minage+1  " + _minabeAste);
+                //Debug.Log("minage+1  " + _minabeAste);
+                _goldStock.GetComponent<GoldGestion>().AddGold();
             }
             _timeBeforeNext -= Time.deltaTime;
 
             for (int go = 0; go < _rayons.Count; go++)
             {
-                _rayons[go].GetComponent<LineRenderer>().SetPosition(0, GetComponent<Transform>().position + Vector3.forward * 48 + Vector3.down * 2);
+                _rayons[go].GetComponent<LineRenderer>().SetPosition(0, GetComponent<Transform>().position + Vector3.forward*215 + Vector3.down * 2);
                 _rayons[go].GetComponent<LineRenderer>().SetPosition(1, _enteredAste[go].GetComponent<Transform>().position);
             }
         }
@@ -54,7 +55,7 @@ public class asteroideMining : MonoBehaviour
             _enteredAste.Add(other.gameObject);
 
             GameObject justCreated = Instantiate(_objetRayon, GetComponent<Transform>().position, Quaternion.identity);
-            justCreated.GetComponent<Renderer>().material.SetColor("_Color", Color.cyan);
+            //justCreated.GetComponent<Renderer>().material.SetColor("_Color", Color.cyan);
             _rayons.Add(justCreated);
 
         }
@@ -74,7 +75,7 @@ public class asteroideMining : MonoBehaviour
                     _rayons.RemoveAt(go);
 
 
-                    Debug.Log("Un sort");
+                    //Debug.Log("Un sort");
                 }
             }
         }

@@ -18,7 +18,7 @@ public class Asteroide : MonoBehaviour
     public float _scale3;
     //
     Mesh mesh;
-    MeshCollider meshCol;
+    //MeshCollider meshCol;
     public Vector3[] vertices;
     public List<int> PtsInd;
     public List<float> Strength;
@@ -37,13 +37,13 @@ public class Asteroide : MonoBehaviour
         Strength = new List<float>();
         PtsInd = new List<int>();
         mesh = GetComponent<MeshFilter>().mesh;
-        meshCol = GetComponent<MeshCollider>();
+        //meshCol = GetComponent<MeshCollider>();
         vertices = new Vector3[mesh.vertices.Length];
         Array.Copy(mesh.vertices, vertices, mesh.vertices.Length);
         GenPts();
         Deform();
         mesh.vertices = vertices;
-        meshCol.sharedMesh = mesh;
+        //meshCol.sharedMesh = mesh;
         //
 
         Vector3 scale = new Vector3(_scale1, _scale2, _scale3);
