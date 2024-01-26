@@ -7,6 +7,8 @@ public class VaisseauControllerTr : MonoBehaviour
     private Transform _tf;
     private Transform _spaceship;
 
+    private float _speed = 100f;
+
     float _translation;
 
     // Start is called before the first frame update
@@ -23,7 +25,7 @@ public class VaisseauControllerTr : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        _tf.Translate(Vector3.forward * _translation, Space.World);
+        _tf.Translate(Vector3.forward * (_translation * Time.deltaTime * _speed), Space.World);
     }
 
 

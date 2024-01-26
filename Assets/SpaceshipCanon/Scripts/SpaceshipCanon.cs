@@ -15,8 +15,7 @@ public class SpaceshipCanon : MonoBehaviour
 
     public float _damage = 1.0f;
 
-    public InputActionProperty _leftTriggerAction;
-    public InputActionProperty _rightTriggerAction;
+    public InputActionProperty _triggerAction;
     public Animator _handAnimator;
 
     private bool _attacking = false;
@@ -37,11 +36,10 @@ public class SpaceshipCanon : MonoBehaviour
     {
         while (_attacking == true)
         {
-            float _leftTriggerValue = _leftTriggerAction.action.ReadValue<float>();
-            float _rightTriggerValue = _rightTriggerAction.action.ReadValue<float>();
+            float triggerValue = _triggerAction.action.ReadValue<float>();
 
             // if (Input.GetKey(KeyCode.Space))
-            if (_leftTriggerValue > 0 || _rightTriggerValue > 0)
+            if (triggerValue > 0)
             {
                 LaserCollider laserbeam;
 

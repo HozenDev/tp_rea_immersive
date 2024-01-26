@@ -14,6 +14,8 @@ public class VaisseauControllerRot : MonoBehaviour
     private float _rotatedX;
     private float _rotatedZ;
 
+    private float _speed = 20f;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -26,16 +28,24 @@ public class VaisseauControllerRot : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        _rotatedX += _rotationX;
-        _rotatedZ += _rotationZ;
+        float moveX = _rotationX * Time.deltaTime * _speed;
+        float moveZ = _rotationZ * Time.deltaTime * _speed;
 
-        _tf.Rotate(Vector3.up * _rotationX, Space.World);
-        _tf.Rotate(Vector3.right * _rotationZ, Space.World);
+        _rotatedX += moveX;
+        _rotatedZ += moveZ;
+
+        GameObject.Find("spaceShip").GetComponent<Transform>().Rotate(Vector3.up * -moveX, Space.World);
+        //GameObject.Find("Complete XR Origin").GetComponent<Transform>().Rotate(Vector3.up * moveX, Space.World);
+        //_tf.Rotate(Vector3.up * moveX, Space.World);
+        _tf.Rotate(Vector3.right * moveZ, Space.World);
 
         //_skb.SetFloat("_UVSec", _rotated);
 
-        _skb.SetFloat("_RotationY", -_rotatedX);
-        _skb.SetFloat("_RotationZ", -_rotatedZ);
+        _skb.SetFloat("_Rotation", _rotatedZ);
+        //_skb.SetVector("_RotationAxis", new Vector4(0, 1, 0, 1));
+        //_skb.SetFloat("_Rotation", -_rotatedX);
+        //_skb.SetVector("_RotationAxis", new Vector4(1, 0, 0, 1));
+        //_skb.SetFloat("_Rotation", -_rotatedZ);
 
         //Debug.Log(_rotationX + "  " + _rotatedX);
     }
