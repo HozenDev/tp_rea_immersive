@@ -7,6 +7,7 @@ public class asteroideMining : MonoBehaviour
 {
     public float _tempsDeMinageDeLingot = 5.0f;
     public GameObject _objetRayon;
+    public GameObject _goldStock;
 
 
     private List<GameObject> _enteredAste;
@@ -28,7 +29,8 @@ public class asteroideMining : MonoBehaviour
             if (_timeBeforeNext - Time.deltaTime < 0)
             {
                 _timeBeforeNext = _tempsDeMinageDeLingot;
-                Debug.Log("minage+1  " + _minabeAste);
+                //Debug.Log("minage+1  " + _minabeAste);
+                _goldStock.GetComponent<GoldGestion>().AddGold();
             }
             _timeBeforeNext -= Time.deltaTime;
 
@@ -73,7 +75,7 @@ public class asteroideMining : MonoBehaviour
                     _rayons.RemoveAt(go);
 
 
-                    Debug.Log("Un sort");
+                    //Debug.Log("Un sort");
                 }
             }
         }
