@@ -11,7 +11,7 @@ public class GoldGestion : MonoBehaviour
 
     private float _sizeX = 0.8f;
     private float _sizeY = 0.144f;
-    private float _sizeZ = 1.2f;
+
 
 
     private float _goldSizeX = 0.25f;
