@@ -35,7 +35,7 @@ public class LaserCollider : MonoBehaviour
         {
             if (monoBehaviour is IDestructable tempCollidable)
             {
-                Debug.Log("Laser en collision avec: " + collision.gameObject.name);
+                //Debug.Log("Laser en collision avec: " + collision.gameObject.name);
                 tempCollidable.IDestroy();
                 tempCollidable.IHit(_damage);
 
@@ -62,7 +62,7 @@ public class LaserCollider : MonoBehaviour
 
         if (_sourceTf != null && Vector3.Distance(_tf.position, _sourceTf.position) > _maxDistance)
         {
-            Debug.Log("Cible NON touchée");
+            //Debug.Log("Cible NON touchée");
             StartCoroutine(DelayedDestroy());
         }
     }

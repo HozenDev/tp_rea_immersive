@@ -105,16 +105,17 @@ public class EnemySpaceship : MonoBehaviour, IDestructable
         _tf.LookAt(_targetTransform);
         _tf.Translate(_moveXDirection * _moveSpeed * Time.deltaTime, 0, 0);
 
-        float error = 2f;
+        float error = 50f;
+        float step = 1f;
         float distance = Vector3.Distance(_tf.position, _targetTransform.position);
 
         if (distance > _distanceFromMainSpaceship + error)
         {
-            _tf.Translate(0, 0, Mathf.Abs(distance - _distanceFromMainSpaceship));
+            _tf.Translate(0, 0, step);
         }
         else if (distance < _distanceFromMainSpaceship - error)
         {
-            _tf.Translate(0, 0, -Mathf.Abs(distance - _distanceFromMainSpaceship));
+            _tf.Translate(0, 0, -step);
         }
     }
 
