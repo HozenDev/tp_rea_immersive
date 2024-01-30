@@ -11,6 +11,7 @@ public class VaisseauControllerTr : MonoBehaviour
 
     float _translationForward;
     float _translationUp;
+    float _translationRight;
 
     // Start is called before the first frame update
     void Start()
@@ -20,6 +21,7 @@ public class VaisseauControllerTr : MonoBehaviour
 
         _translationForward = 0;
         _translationUp = 0;
+        _translationRight = 0;
 
         //_persoTf.SetParent(_tf);
     }
@@ -29,6 +31,7 @@ public class VaisseauControllerTr : MonoBehaviour
     {
         _tf.Translate(Vector3.forward * (_translationForward * Time.deltaTime * _speed), Space.World);
         _tf.Translate(Vector3.up * (_translationUp * Time.deltaTime * _speed), Space.World);
+        _tf.Translate(Vector3.right * (_translationRight * Time.deltaTime * _speed), Space.World);
     }
 
 
@@ -44,5 +47,10 @@ public class VaisseauControllerTr : MonoBehaviour
     public void OnLeftJoystickValueChangeY(float y)
     {
         _translationForward = -y;
+    }
+
+    public void OnLeftJoystickValueChangeX(float x)
+    {
+        _translationRight = -x;
     }
 }

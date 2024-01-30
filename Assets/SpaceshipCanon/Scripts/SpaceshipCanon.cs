@@ -46,7 +46,7 @@ public class SpaceshipCanon : MonoBehaviour
                 laserbeam = Instantiate(_laserPrefab, _tf.position, _tf.rotation, _tf.parent);
                 laserbeam.Init(gameObject, _damage);
 
-                Debug.Log(gameObject.name + "a fait feu !!");
+                //Debug.Log(gameObject.name + " a fait feu !!");
 
                 yield return new WaitForSeconds(_attackDelay);
             }

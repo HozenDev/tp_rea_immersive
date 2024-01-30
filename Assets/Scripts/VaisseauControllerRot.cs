@@ -8,10 +8,10 @@ public class VaisseauControllerRot : MonoBehaviour
     
     public Material _skb;
 
-    private float _rotationX;
+    //private float _rotationX;
     private float _rotationZ;
 
-    private float _rotatedX;
+    //private float _rotatedX;
     private float _rotatedZ;
 
     private float _speed = 20f;
@@ -21,8 +21,8 @@ public class VaisseauControllerRot : MonoBehaviour
     {
         _tf = GetComponent<Transform>();
 
-        _rotatedX = 0f;
-        _rotationX = 0;
+        //_rotatedX = 0f;
+        //_rotationX = 0;
     }
 
     // Update is called once per frame
@@ -50,7 +50,7 @@ public class VaisseauControllerRot : MonoBehaviour
         //Debug.Log(_rotationX + "  " + _rotatedX);
     }
 
-    public void OnJoystickValueChangeX(float x)
+    public void OnRightJoystickValueChangeX(float x)
     {
         _rotationZ = x;
     }
