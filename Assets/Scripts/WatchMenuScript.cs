@@ -6,12 +6,11 @@ public class WatchMenuScript : MonoBehaviour
 {
     public GameObject _menuCanvas;
     public Transform _headTf;
-
+    public Animator anim;
 
     // Start is called before the first frame update
     void Start()
     {
-        
     }
 
     // Update is called once per frame
@@ -25,7 +24,8 @@ public class WatchMenuScript : MonoBehaviour
         }
         else
         {
-            _menuCanvas.SetActive(false);
+            anim.Play("menu_close");
+            //_menuCanvas.SetActive(false);
         }
     }
 }
