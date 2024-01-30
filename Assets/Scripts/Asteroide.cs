@@ -16,6 +16,9 @@ public class Asteroide : MonoBehaviour
     public float _scale1;
     public float _scale2;
     public float _scale3;
+    public int _minableValue;
+    public int _minableValueInit;
+    private Vector3 _scale;
     //
     Mesh mesh;
     //MeshCollider meshCol;
@@ -46,9 +49,9 @@ public class Asteroide : MonoBehaviour
         //meshCol.sharedMesh = mesh;
         //
 
-        Vector3 scale = new Vector3(_scale1, _scale2, _scale3);
+        _scale = new Vector3(_scale1, _scale2, _scale3);
         //_myTf.localScale = Vector3.Scale(_myTf.localScale , scale * _baseScale);
-        _myTf.localScale = scale * _baseScale*2;
+        _myTf.localScale = _scale * _baseScale*2;
         if (_baseScale > 10)
         {
             GetComponent<Renderer>().material.color = new Color32(0xFF, 0xD7, 0x00, 0);
@@ -103,5 +106,24 @@ public class Asteroide : MonoBehaviour
             PtsInd.Add((int)UnityEngine.Random.Range(0, vertices.Length));
             Strength.Add(UnityEngine.Random.Range(0.1f, 0.5f));
         }
+    }
+
+    public void setMinableVal(int v)
+    {
+        _minableValue = v;
+        _minableValueInit = v;
+    }
+
+    public bool mined()
+    {
+        _minableValue--;
+        if (_minableValue < 1)
+        {
+            _asteroideGenerator.Destructed((_baseScale > 10) ? 1 : 0);
+            Destroy(gameObject);
+            return true;
+        }
+        _myTf.localScale = _scale * _baseScale * 2.0f * (float)(_minableValue)/_minableValueInit;
+        return false;
     }
 }
