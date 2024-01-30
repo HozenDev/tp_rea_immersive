@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 6085162511184650549}
   - component: {fileID: 8647559637921915736}
   - component: {fileID: 2076227579199203082}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Asteroide
   m_TagString: Untagged
   m_Icon: {fileID: 0}

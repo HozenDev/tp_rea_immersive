@@ -8,10 +8,10 @@ public class VaisseauControllerRot : MonoBehaviour
     
     public Material _skb;
 
-    private float _rotationX;
+    //private float _rotationX;
     private float _rotationZ;
 
-    private float _rotatedX;
+    //private float _rotatedX;
     private float _rotatedZ;
 
     private float _speed = 20f;
@@ -21,27 +21,27 @@ public class VaisseauControllerRot : MonoBehaviour
     {
         _tf = GetComponent<Transform>();
 
-        _rotatedX = 0f;
-        _rotationX = 0;
+        //_rotatedX = 0f;
+        //_rotationX = 0;
     }
 
     // Update is called once per frame
     void Update()
     {
-        float moveX = _rotationX * Time.deltaTime * _speed;
+        //float moveX = _rotationX * Time.deltaTime * _speed;
         float moveZ = _rotationZ * Time.deltaTime * _speed;
 
-        _rotatedX += moveX;
+        //_rotatedX += moveX;
         _rotatedZ += moveZ;
 
         //GameObject.Find("spaceShip").GetComponent<Transform>().Rotate(Vector3.up * -moveX, Space.World);
         //GameObject.Find("Complete XR Origin").GetComponent<Transform>().Rotate(Vector3.up * moveX, Space.World);
-        _tf.Rotate(Vector3.up * moveX, Space.World);
-        _tf.Rotate(Vector3.right * moveZ, Space.World);
+        _tf.Rotate(Vector3.up * moveZ, Space.World);
+        //_tf.Rotate(Vector3.right * moveX, Space.World);
 
         //_skb.SetFloat("_UVSec", _rotated);
 
-        _skb.SetFloat("_Rotation", _rotatedZ);
+        _skb.SetFloat("_Rotation", -_rotatedZ);
         //_skb.SetVector("_RotationAxis", new Vector4(0, 1, 0, 1));
         //_skb.SetFloat("_Rotation", -_rotatedX);
         //_skb.SetVector("_RotationAxis", new Vector4(1, 0, 0, 1));
@@ -50,17 +50,8 @@ public class VaisseauControllerRot : MonoBehaviour
         //Debug.Log(_rotationX + "  " + _rotatedX);
     }
 
-    /// <summary>
-    /// Gets the X value of the joystick. Called by the <c>XRJoystick.OnValueChangeX</c> event.
-    /// </summary>
-    /// <param name="x">The joystick's X value</param>
-    public void OnJoystickValueChangeX(float x)
+    public void OnRightJoystickValueChangeX(float x)
     {
-        _rotationX = x;
-    }
-
-    public void OnJoystickValueChangeY(float y)
-    {
-        _rotationZ = -y;
+        _rotationZ = x;
     }
 }
