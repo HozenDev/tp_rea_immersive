@@ -123,6 +123,12 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &82177912 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8799065666797877721, guid: 87f046740a8469f469b3dffd9074fb19,
+    type: 3}
+  m_PrefabInstance: {fileID: 1205563877}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &337275582
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -431,13 +437,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4530060766069266837, guid: 86ed54ef5fef6314bac5b2c147de9e91,
         type: 3}
+      propertyPath: _target
+      value: 
+      objectReference: {fileID: 82177912}
+    - target: {fileID: 4530060766069266837, guid: 86ed54ef5fef6314bac5b2c147de9e91,
+        type: 3}
       propertyPath: _maxEnemies
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4530060766069266837, guid: 86ed54ef5fef6314bac5b2c147de9e91,
         type: 3}
       propertyPath: _createDelay
-      value: 1
+      value: 120
+      objectReference: {fileID: 0}
+    - target: {fileID: 4530060766069266837, guid: 86ed54ef5fef6314bac5b2c147de9e91,
+        type: 3}
+      propertyPath: _distanceFromMainSpaceship
+      value: 300
       objectReference: {fileID: 0}
     - target: {fileID: 6539438272099757691, guid: 86ed54ef5fef6314bac5b2c147de9e91,
         type: 3}
