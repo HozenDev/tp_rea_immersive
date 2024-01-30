@@ -128,7 +128,7 @@ Material:
     - _Parallax: 0.005
     - _QueueOffset: 0
     - _ReceiveShadows: 1
-    - _Rotation: 0
+    - _Rotation: 95.693596
     - _RotationX: -0
     - _RotationY: -0
     - _RotationZ: -0

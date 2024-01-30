@@ -48,7 +48,7 @@ public class Asteroide : MonoBehaviour
 
         Vector3 scale = new Vector3(_scale1, _scale2, _scale3);
         //_myTf.localScale = Vector3.Scale(_myTf.localScale , scale * _baseScale);
-        _myTf.localScale = scale * _baseScale;
+        _myTf.localScale = scale * _baseScale*2;
         if (_baseScale > 10)
         {
             GetComponent<Renderer>().material.color = new Color32(0xFF, 0xD7, 0x00, 0);
@@ -89,7 +89,7 @@ public class Asteroide : MonoBehaviour
             }
         }
         for (int i=0; i<vertices.Length;i++){
-            vertices[i]/=max.magnitude;
+            vertices[i]/=max.magnitude*2;
         }
 
     }
