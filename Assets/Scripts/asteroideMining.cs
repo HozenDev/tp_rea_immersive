@@ -30,6 +30,13 @@ public class asteroideMining : MonoBehaviour
             {
                 _timeBeforeNext = _tempsDeMinageDeLingot;
                 //Debug.Log("minage+1  " + _minabeAste);
+                int which = 0;
+                if (_enteredAste[which].GetComponent<Asteroide>().mined()){
+                    _minabeAste--;
+                    _enteredAste.RemoveAt(which);
+                    Destroy(_rayons[which]);
+                    _rayons.RemoveAt(which);
+                }
                 _goldStock.GetComponent<GoldGestion>().AddGold();
             }
             _timeBeforeNext -= Time.deltaTime;
