@@ -25,6 +25,10 @@ public class Asteroide : MonoBehaviour
     public Vector3[] vertices;
     public List<int> PtsInd;
     public List<float> Strength;
+
+
+    public GameObject _arrow;
+    
     //
     // Start is called before the first frame update
     void Start()
@@ -69,23 +73,27 @@ public class Asteroide : MonoBehaviour
         if (Vector3.Distance(_tfAsteroidGenerator.position, _myTf.position) > _distDisparition)
         {
             _asteroideGenerator.Destructed((_baseScale>10)?1:0);
+            if (_arrow) Destroy(_arrow);
             Destroy(gameObject);
         }
     }
 
     void Deform()
     {
+        Vector3 Point;
+        Vector3 ptToVertex;
+        Vector3 max;
         for (int j = 0; j < PtsInd.Count; j++)
         {
-            Vector3 Point = vertices[PtsInd[j]] * 1.1f;
+            Point = vertices[PtsInd[j]] * 1.1f;
             for (int i = 0; i < vertices.Length; i++)
             {
-                Vector3 ptToVertex = Point - vertices[i];
+                ptToVertex = Point - vertices[i];
                 vertices[i] -= Strength[j] / (1 + ptToVertex.sqrMagnitude) * ptToVertex.normalized;
 
             }
         }
-        Vector3 max = new Vector3(0,0,0);
+        max = new Vector3(0,0,0);
         for (int i=0; i<vertices.Length;i++){
             if (vertices[i].magnitude>max.magnitude){
                 max = vertices[i];
@@ -120,6 +128,7 @@ public class Asteroide : MonoBehaviour
         if (_minableValue < 1)
         {
             _asteroideGenerator.Destructed((_baseScale > 10) ? 1 : 0);
+            if (_arrow) Destroy(_arrow);
             Destroy(gameObject);
             return true;
         }

@@ -17,6 +17,7 @@ public class AsteroideGenerator : MonoBehaviour
     public GameObject _asteroid;
     public GameObject _currAsteroid;
     public Rigidbody _rbcurrAsteroid;
+    public Asteroide _scriptCurrAsteroid;
     public Vector3 _pointVisee;
     public float _timer;
     public float _densite;
@@ -28,8 +29,11 @@ public class AsteroideGenerator : MonoBehaviour
     public Vector3 torque;
     public float probaGold;
 
+    public Transform _tfCompas;
+    public GameObject _arrow;
+    public GameObject _currArrow;
 
-    
+
 
     // Start is called before the first frame update
     void Start()
@@ -37,7 +41,9 @@ public class AsteroideGenerator : MonoBehaviour
         _densite = 0.000001f;
         _myTf = GetComponent<Transform>();
         _tfWorld = GameObject.Find("World").GetComponent<Transform>();
-    _distApparition = 500.0f;
+        //_tfCompas = GameObject.Find("Compas").GetComponent<Transform>();
+        //_tfCompas = GameObject.Find("JoystickLeft").GetComponent<Transform>();
+        _distApparition = 500.0f;
         _propVisee = 0.8f;
         _timer = 0;
         _nbAsteroide = 0;
@@ -50,27 +56,33 @@ public class AsteroideGenerator : MonoBehaviour
     {
         _tfSpawner.position = Random.onUnitSphere * _distApparition + _myTf.position;
         _pointVisee = Random.insideUnitSphere * _distApparition * _propVisee + _myTf.position; 
-        _tfSpawner.rotation = Quaternion.LookRotation(_pointVisee - _tfSpawner.position); //regarde vers _pointVisee
+        //_tfSpawner.rotation = Quaternion.LookRotation(_pointVisee - _tfSpawner.position); //regarde vers _pointVisee
         _currAsteroid = Instantiate(_asteroid,_tfSpawner);
         _rbcurrAsteroid = _currAsteroid.GetComponent<Rigidbody>();
-        _currAsteroid.GetComponent<Asteroide>()._tfAsteroidGenerator = _myTf;
-        _currAsteroid.GetComponent<Asteroide>()._asteroideGenerator = gameObject.GetComponent<AsteroideGenerator>();
+        _scriptCurrAsteroid = _currAsteroid.GetComponent<Asteroide>();
+        _scriptCurrAsteroid._tfAsteroidGenerator = _myTf;
+        _scriptCurrAsteroid._asteroideGenerator = gameObject.GetComponent<AsteroideGenerator>();
         _currAsteroid.GetComponent<Transform>().SetParent(_tfWorld);
         _vitesse = (Random.value / 2.0f + 0.2f) * _maxVitesse;
         _rbcurrAsteroid.AddForce(Vector3.Normalize(_pointVisee - _tfSpawner.position)*_vitesse);
         torque = new Vector3(Random.Range(0, 2.0f), Random.Range(0, 2.0f), Random.Range(0, 2.0f));
         _rbcurrAsteroid.AddTorque(torque);
-        _currAsteroid.GetComponent<Asteroide>()._vitesse = _vitesse;
-        _currAsteroid.GetComponent<Asteroide>()._distDisparition = _distApparition;
+        _scriptCurrAsteroid._vitesse = _vitesse;
+        _scriptCurrAsteroid._distDisparition = _distApparition;
         switch (size)
         {
             case 0:
-                _currAsteroid.GetComponent<Asteroide>()._baseScale = Random.Range(1.0f, 5);
+                _scriptCurrAsteroid._baseScale = Random.Range(1.0f, 5);
                 break;
             case 1: 
-                _currAsteroid.GetComponent<Asteroide>()._baseScale = Random.Range(15.0f, 20);
-                _currAsteroid.GetComponent<Asteroide>().setMinableVal((int)_currAsteroid.GetComponent<Asteroide>()._baseScale-10);
+                _scriptCurrAsteroid._baseScale = Random.Range(15.0f, 20);
+                _scriptCurrAsteroid.setMinableVal((int)_scriptCurrAsteroid._baseScale-10);
                 _currAsteroid.tag = "Minable";
+
+                _currArrow = Instantiate(_arrow, _tfCompas);
+                _currArrow.GetComponent<Arrow>()._target = _currAsteroid.GetComponent<Transform>();
+                _currArrow.GetComponent<Arrow>().SetColor(new Color32(0xFF, 0xD7, 0x00, 0));
+                _scriptCurrAsteroid._arrow = _currArrow;
                 break;
         }
     }
@@ -87,7 +99,7 @@ public class AsteroideGenerator : MonoBehaviour
         if (_timer > 0.01)
         {
             _timer = 0;
-            if (_nbAsteroide < _nbMaxAsteroide) {
+            if (_nbAsteroide < _nbMaxAsteroide) { //while si on veut toujours le nbMaxAsteroide
                 _nbAsteroide++;/*
                 if (_nbAsteroideG > _nbMaxAsteroide / 10)
                 {

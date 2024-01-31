@@ -19,7 +19,12 @@ public class EnemySpaceshipGenerator : MonoBehaviour
     public float _createDelay = 1.0f;
 
     public float _distanceFromMainSpaceship = 1000.0f;
-
+    
+    public Transform _tfCompas;//for compas
+    public GameObject _arrow;//for compas
+    public GameObject _currArrow;//for compas
+    public List<GameObject> _arrowList;
+    
     public void CreateAnEnemySpaceship()
     {
         if (_currentNumberOfSpaceship < _maxEnemies) // verify to create an ennemy spaceship
@@ -30,22 +35,33 @@ public class EnemySpaceshipGenerator : MonoBehaviour
 
             _listOfEnemies.Add(es);
             _currentNumberOfSpaceship++;
+            
+            _currArrow = Instantiate(_arrow, _tfCompas);//for compas
+            _currArrow.GetComponent<Arrow>()._target = es.GetComponent<Transform>();//for compas
+            _currArrow.GetComponent<Arrow>().SetColor(new Color32(0xFF, 0x00, 0x00, 0));//for compas
+            _arrowList.Add(_currArrow);//for compas
+            
         }
     }
 
     public void DestroyEnemySpaceship()
     {
-        foreach(EnemySpaceship es in _listOfEnemies.ToList())
+        int i = 0;//for compas
+        foreach (EnemySpaceship es in _listOfEnemies.ToList())
         {
-            if (es.isDead())
+            if (es.isDead()) //Destroy l'arrow correspondant
             {
                 _listOfEnemies.Remove(es);
                 Destroy(es.gameObject);
+                GameObject arr = _arrowList[i];
+                _arrowList.Remove(arr);
+                Destroy(arr);
                 
                 _currentNumberOfSpaceship--;
 
                 Debug.Log("Ennemi abbatue !");
             }
+            i++;//for compas
         }
     }
 
@@ -77,9 +93,14 @@ public class EnemySpaceshipGenerator : MonoBehaviour
         _generatorTransform = GetComponent<Transform>();
         _listOfEnemies = new List<EnemySpaceship>(_maxEnemies);
         _targetTransform = _target.GetComponent<Transform>();
-
+        /*
+        _arrowList = new List<GameObject>();//for compas
+        */
         StartCoroutine(SpaceshipCreator());
         StartCoroutine(SpaceshipDestructor());
+
+        CreateAnEnemySpaceship();
+        CreateAnEnemySpaceship();
     }
 
     // Update is called once per frame
