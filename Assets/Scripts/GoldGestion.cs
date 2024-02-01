@@ -111,6 +111,7 @@ public class GoldGestion : MonoBehaviour
     }
     public void onBuy()
     {
+        //if(TryRemoveGold())
         _menuMenu.SetActive(false);
         _confirmMenu.SetActive(true);
         Invoke("comeBack()", 10);
