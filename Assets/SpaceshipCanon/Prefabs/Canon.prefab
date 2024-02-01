@@ -154,32 +154,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _laserPrefab: {fileID: 8561907488367546046, guid: 54650bce74c12a540b89e2fb40d0f9a9,
     type: 3}
+  _laserGuidedPrefab: {fileID: -7915364360116762120, guid: 28c960d4f8328df4297cd8bbbace3ecc,
+    type: 3}
   _attackDelay: 0.3
   _damage: 1
-  _leftTriggerAction:
-    m_UseReference: 1
+  _triggerAction:
+    m_UseReference: 0
     m_Action:
-      m_Name: Left Trigger
+      m_Name: Trigger
       m_Type: 0
       m_ExpectedControlType: 
-      m_Id: 7f4f7e08-a2a3-44f9-a8d7-4e5f4953f504
+      m_Id: 191a4461-8802-469e-aa78-083dbe1473db
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
       m_Flags: 0
-    m_Reference: {fileID: -4289430672226363583, guid: c348712bda248c246b8c49b3db54643f,
-      type: 3}
-  _rightTriggerAction:
-    m_UseReference: 1
-    m_Action:
-      m_Name: Right Trigger
-      m_Type: 0
-      m_ExpectedControlType: 
-      m_Id: 001a51aa-ba51-4930-bdf9-352fbf17ac98
-      m_Processors: 
-      m_Interactions: 
-      m_SingletonActionBindings: []
-      m_Flags: 0
-    m_Reference: {fileID: 7904272356298805229, guid: c348712bda248c246b8c49b3db54643f,
-      type: 3}
+    m_Reference: {fileID: 0}
   _handAnimator: {fileID: 0}
+  _numberOfGuidedLaser: 0

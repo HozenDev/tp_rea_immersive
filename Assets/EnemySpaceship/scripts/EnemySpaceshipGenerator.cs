@@ -24,6 +24,11 @@ public class EnemySpaceshipGenerator : MonoBehaviour
     public GameObject _arrow;//for compas
     public GameObject _currArrow;//for compas
     public List<GameObject> _arrowList;
+
+    public int GetNumberOfEnemies()
+    {
+        return _currentNumberOfSpaceship;
+    }
     
     public void CreateAnEnemySpaceship()
     {

@@ -10,6 +10,7 @@ public class SpaceshipCanon : MonoBehaviour
     private Transform _tf;
 
     public LaserCollider _laserPrefab;
+    public LaserGuided _laserGuidedPrefab;
 
     public float _attackDelay = 0.5f;
 
@@ -19,6 +20,18 @@ public class SpaceshipCanon : MonoBehaviour
     public Animator _handAnimator;
 
     private bool _attacking = false;
+
+    public int _numberOfGuidedLaser = 0;
+
+    public void AddGuidedLaser(int n)
+    {
+        _numberOfGuidedLaser += n;
+    }
+
+    public void RemoveGuidedLaser(int n)
+    {
+        _numberOfGuidedLaser -= n;
+    }
 
     public void StopAttacking()
     {
@@ -32,6 +45,22 @@ public class SpaceshipCanon : MonoBehaviour
         StartCoroutine(Attack());
     }
 
+    public void LaunchBasicLaser()
+    {
+        LaserCollider laserbeam;
+
+        laserbeam = Instantiate(_laserPrefab, _tf.position, _tf.rotation, _tf.parent);
+        laserbeam.Init(gameObject, _damage);
+    }
+
+    public void LaunchGuidedLaser()
+    {
+        LaserGuided laserbeamG;
+
+        laserbeamG = Instantiate(_laserGuidedPrefab, _tf.position, _tf.rotation, _tf.parent);
+        laserbeamG.Init(gameObject, _damage);
+    }
+
     public IEnumerator Attack()
     {
         while (_attacking == true)
@@ -41,11 +70,15 @@ public class SpaceshipCanon : MonoBehaviour
             // if (Input.GetKey(KeyCode.Space))
             if (triggerValue > 0)
             {
-                LaserCollider laserbeam;
-
-                laserbeam = Instantiate(_laserPrefab, _tf.position, _tf.rotation, _tf.parent);
-                laserbeam.Init(gameObject, _damage);
-
+                if (_numberOfGuidedLaser > 0)
+                {
+                    LaunchGuidedLaser();
+                    _numberOfGuidedLaser--;
+                }
+                else
+                {
+                    LaunchBasicLaser();
+                }
                 //Debug.Log(gameObject.name + " a fait feu !!");
 
                 yield return new WaitForSeconds(_attackDelay);

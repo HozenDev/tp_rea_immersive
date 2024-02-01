@@ -10,7 +10,7 @@ public class LaserCollider : MonoBehaviour
     private GameObject _source;
     private GameObject _target;
 
-    private Transform _tf;
+    protected Transform _tf;
     private Transform _sourceTf;
     private Transform _targetTf;
 
@@ -55,7 +55,7 @@ public class LaserCollider : MonoBehaviour
         Destroy(gameObject);
     }
 
-    private void UpdateState()
+    public void UpdateState()
     {
         //_targetPosition = new Vector3(_targetTf.position.x, _targetTf.position.y, _targetTf.position.z);
         //_targetPosition += _randomTargetDirection;
@@ -67,7 +67,7 @@ public class LaserCollider : MonoBehaviour
         }
     }
 
-    private void UpdatePosition()
+    public virtual void UpdatePosition()
     {
         float step = _speed * Time.deltaTime;
         _tf.Translate(0, step, 0);
