@@ -14,10 +14,13 @@ public class SpaceshipCanon : MonoBehaviour
 
     public float _attackDelay = 0.5f;
 
-    public float _damage = 1.0f;
+    public float _basicDamage = 2.0f;
+    public float _guidedDamage = 10.0f;
 
     public InputActionProperty _triggerAction;
     public Animator _handAnimator;
+
+    public Transform _world;
 
     private bool _attacking = false;
 
@@ -50,15 +53,15 @@ public class SpaceshipCanon : MonoBehaviour
         LaserCollider laserbeam;
 
         laserbeam = Instantiate(_laserPrefab, _tf.position, _tf.rotation, _tf.parent);
-        laserbeam.Init(gameObject, _damage);
+        laserbeam.Init(gameObject, _basicDamage);
     }
 
     public void LaunchGuidedLaser()
     {
         LaserGuided laserbeamG;
 
-        laserbeamG = Instantiate(_laserGuidedPrefab, _tf.position, _tf.rotation, _tf.parent);
-        laserbeamG.Init(gameObject, _damage);
+        laserbeamG = Instantiate(_laserGuidedPrefab, _tf.position, _tf.rotation, _world);
+        laserbeamG.Init(gameObject, _guidedDamage);
     }
 
     public IEnumerator Attack()

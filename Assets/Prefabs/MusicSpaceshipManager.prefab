@@ -50,7 +50,7 @@ MonoBehaviour:
   _spaceshipInterior: {fileID: 2472901785458181524}
   _spaceshipBattle: {fileID: 3150864225707047019}
   _enemy: {fileID: -1906550295213743679}
-  _enSpGe: {fileID: 0}
+  _enSpGe: {fileID: 4530060766069266837, guid: 86ed54ef5fef6314bac5b2c147de9e91, type: 3}
   _battle: 0
   _hasEnemy: 0
 --- !u!82 &2472901785458181524
@@ -161,7 +161,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: d23b763024674c04da77d921c63f31ab, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.143
+  m_Volume: 0.045
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -257,7 +257,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: df7f90d89b057d346ab6b52ee1ef077d, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.051
   m_Pitch: 1
   Loop: 0
   Mute: 0

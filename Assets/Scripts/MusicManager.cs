@@ -128,7 +128,7 @@ public class MusicManager : MonoBehaviour
                 _fadeOut = StartCoroutine(AudioFadeScript.FadeOut(_spaceshipInterior, 0.5f));
                 _isInteriorPlaying = false;
             }
-            _fadeIn = StartCoroutine(AudioFadeScript.FadeIn(_spaceshipBattle, 2f, _sBVolume));
+            _fadeIn = StartCoroutine(AudioFadeScript.FadeIn(_spaceshipBattle, 5f, _sBVolume));
             _isBattlePlaying = true;
         } else
         {
@@ -144,7 +144,7 @@ public class MusicManager : MonoBehaviour
             if (_isEnemyPlaying == false)
             {
                 StopFadeCoroutines();
-                _fadeIn = StartCoroutine(AudioFadeScript.FadeIn(_enemy, 2f, _sBVolume));
+                _fadeIn = StartCoroutine(AudioFadeScript.FadeIn(_enemy, 2f, _eVolume));
                 _isEnemyPlaying = true;
                 StopSound(_spaceshipBattle, ref _isBattlePlaying);
                 StopSound(_spaceshipInterior, ref _isInteriorPlaying);
@@ -154,7 +154,7 @@ public class MusicManager : MonoBehaviour
         {
             if (_isEnemyPlaying == true)
             {
-                _fadeOut = StartCoroutine(AudioFadeScript.FadeOut(_enemy, 0.5f));
+                _fadeOut = StartCoroutine(AudioFadeScript.FadeOut(_enemy, 4f));
                 _isEnemyPlaying = false;
             }
             NoEnemyMusicSpaceship();

@@ -55,7 +55,7 @@ Material:
     m_Colors:
     - _BaseColor: {r: 0.17647055, g: 0.17647055, b: 0.17647055, a: 0}
     - _Color: {r: 0.17647052, g: 0.17647052, b: 0.17647052, a: 0}
-    - _EmissionColor: {r: 0.27985293, g: 0.45991337, b: 0.45340514, a: 1}
+    - _EmissionColor: {r: 0.69938004, g: 1.8768173, b: 1.8449945, a: 1}
   m_BuildTextureStacks: []
 --- !u!114 &9176610515575742863
 MonoBehaviour:

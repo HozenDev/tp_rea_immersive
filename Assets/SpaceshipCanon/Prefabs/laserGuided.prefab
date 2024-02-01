@@ -121,7 +121,7 @@ Rigidbody:
   serializedVersion: 4
   m_Mass: 1
   m_Drag: 0
-  m_AngularDrag: 0.05
+  m_AngularDrag: 0
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -150,8 +150,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66c1544d86d3b8b4f9cfbfb01b830d1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _speed: 500
-  _maxDistance: 500
+  _speed: 200
+  _maxDistance: 600
   _launchSE: {fileID: 7856650136878115550}
   _hitSE: {fileID: 8833966300700298582}
   _detector: {fileID: 3231921645324554093, guid: 5291d5e3d0e46ef49a8d373f72332d9e,

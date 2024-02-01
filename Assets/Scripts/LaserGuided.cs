@@ -15,13 +15,11 @@ public class LaserGuided : LaserCollider
 
         if (target != null)
         {
-            /*
-            Vector3 targetPosition = target.transform.position;
+            Vector3 targetPosition = target.transform.GetChild(0).position;
 
             _tf.LookAt(targetPosition);
             _tf.Rotate(new Vector3(90, 0, 0));
             _tf.position = Vector3.MoveTowards(_tf.position, targetPosition, step);
-            */
         }
         else
         {
@@ -32,7 +30,7 @@ public class LaserGuided : LaserCollider
     void Start()
     {
         _tf = GetComponent<Transform>();
-        _detector = GameObject.Find("ViseAsteroid").GetComponent<DetectEnemy>();
+        _detector = GameObject.Find("ViseEnemy").GetComponent<DetectEnemy>();
         Debug.Log(_detector != null);
     }
 }

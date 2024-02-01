@@ -48,7 +48,7 @@ public class DetectEnemy : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
+        _enemy = new List<EnemySpaceship>();
     }
 
     // Update is called once per frame
