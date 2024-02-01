@@ -4,19 +4,23 @@ using UnityEngine;
 public class GoldGestion : MonoBehaviour
 {
     public GameObject _goldPrefab;
+
+    public GameObject _confirmMenu;
+    public GameObject _menuMenu;
+    public GameObject _welcomeMenu;
     private int _goldValue;
 
     public int debug;
     public int Nodebug;
 
-    private float _sizeX = 0.8f;
+
     private float _sizeY = 0.144f;
 
 
 
     private float _goldSizeX = 0.25f;
     private float _goldSizeY = 0.04f;
-    private float _goldSizeZ = 0.08f;
+
 
     List<GameObject> _goldIngot = new List<GameObject>();
 
@@ -97,6 +101,19 @@ public class GoldGestion : MonoBehaviour
             + GetComponent<Transform>().right*(x* (((!ispair) ? _goldSizeX * 1.05f : _goldSizeY * 2.2f) )), (!ispair)?Quaternion.identity: Quaternion.Euler(0, 90, 0));
         _goldIngot.Add(justCreated);
         _goldValue++;
+    }
+
+    private void comeBack()
+    {
+        _confirmMenu.SetActive(false);
+        _welcomeMenu.SetActive(true);
+
+    }
+    public void onBuy()
+    {
+        _menuMenu.SetActive(false);
+        _confirmMenu.SetActive(true);
+        Invoke("comeBack()", 10);
     }
 
     public int GetGold()

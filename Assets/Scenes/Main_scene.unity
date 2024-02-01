@@ -1335,7 +1335,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: " solde : 100000 \n"
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -3013,6 +3013,41 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.x
       value: 676
       objectReference: {fileID: 0}
+    - target: {fileID: 4863566861846438046, guid: 87f046740a8469f469b3dffd9074fb19,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4863566861846438046, guid: 87f046740a8469f469b3dffd9074fb19,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4863566861846438046, guid: 87f046740a8469f469b3dffd9074fb19,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1560626484}
+    - target: {fileID: 4863566861846438046, guid: 87f046740a8469f469b3dffd9074fb19,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: onBuy
+      objectReference: {fileID: 0}
+    - target: {fileID: 4863566861846438046, guid: 87f046740a8469f469b3dffd9074fb19,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: GoldGestion, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4863566861846438046, guid: 87f046740a8469f469b3dffd9074fb19,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_BoolArgument
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4863566861846438046, guid: 87f046740a8469f469b3dffd9074fb19,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 4924425760534244298, guid: 87f046740a8469f469b3dffd9074fb19,
         type: 3}
       propertyPath: m_BlockingMask.m_Bits
@@ -4286,6 +4321,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _goldPrefab: {fileID: 1669389532602591863, guid: e56436ff1ea1be24e86bc3fa3b4aa5ae,
     type: 3}
+  _confirmMenu: {fileID: 0}
+  _menuMenu: {fileID: 0}
+  _welcomeMenu: {fileID: 0}
   debug: 2
   Nodebug: 0
 --- !u!4 &1560626485 stripped
