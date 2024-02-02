@@ -49,7 +49,7 @@ public class GoldGestion : MonoBehaviour
 
     public bool TryRemoveGold(int val)
     {
-        if(val < _goldValue)
+        if(val <= _goldValue)
         {
             RemoveGolds(val);
             return true;

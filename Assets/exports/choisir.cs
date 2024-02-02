@@ -27,6 +27,7 @@ public class choisir : MonoBehaviour
     private int totalKiloOr;
     private int solde;
 
+    public GameObject _buyText;
 
 
     public GameObject _glodStorage;
@@ -77,13 +78,13 @@ public class choisir : MonoBehaviour
         
         texteTotalKiloOr.text = "Total : " + totalKiloOr + " kg";
 
-        if(_glodStorage.GetComponent<GoldGestion>().GetGold() < totalKiloOr)
+        if(_glodStorage.GetComponent<GoldGestion>().GetGold() >= totalKiloOr)
         {
             _totalButton.GetComponent<Image>().color = new Color(255, 255, 255);
         }
         else
         {
-            _totalButton.GetComponent<Image>().color = new Color(255, 130, 130);
+            _totalButton.GetComponent<Image>().color = new Color(255, 0, 0);
         }
     
         //solde = 100000 - totalKiloOr;
@@ -94,6 +95,7 @@ public class choisir : MonoBehaviour
 
     public void onBuy()
     {
+        _glodStorage.GetComponent<GoldGestion>().onBuy();
         if (_glodStorage.GetComponent<GoldGestion>().TryRemoveGold(totalKiloOr)){
 
              _cannonLeft.GetComponent<SpaceshipCanon>().AddGuidedLaser(_buyable[0]);
@@ -111,6 +113,7 @@ public class choisir : MonoBehaviour
                 _isRadrBuy = true;
                 _radar.SetActive(true);
             }
+            _buyText.GetComponent<TextMeshProUGUI>().text = "Merci pour votre achat";
         }
         else
         {
@@ -118,12 +121,16 @@ public class choisir : MonoBehaviour
             {
                 _radarButton.SetActive(true);
             }
+            _buyText.GetComponent<TextMeshProUGUI>().text = "Vous n'avez pas\nassez d'or !";
         }
+
         for (int i = 0; i < 4; i++)
         {
             _buyable[i] = 0;
         }
+
         totalKiloOr = 0;
-        _glodStorage.GetComponent<GoldGestion>().onBuy();
+        texteTotalKiloOr.text = "Total : " + totalKiloOr + " kg";
+        
     }
 }

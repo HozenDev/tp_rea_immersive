@@ -1062,6 +1062,7 @@ MonoBehaviour:
   _cannonRight: {fileID: 719585037}
   _cannonLeft: {fileID: 1388898157}
   _viseAsteroide: {fileID: 32823817}
+  _buyText: {fileID: 586733433}
   _glodStorage: {fileID: 1560626483}
   _totalButton: {fileID: 1573006203}
   _prixTeteChercheuse: 3
@@ -1311,6 +1312,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &586733433 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6705183653615498531, guid: 87f046740a8469f469b3dffd9074fb19,
+    type: 3}
+  m_PrefabInstance: {fileID: 1205563877}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &614363315
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1843,7 +1850,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "retour \xE0 l'acceuil\n"
+  m_text: "Retour \xE0 l'accueil\n"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -3097,6 +3104,11 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -36.296
       objectReference: {fileID: 0}
+    - target: {fileID: 2128705158966556963, guid: 87f046740a8469f469b3dffd9074fb19,
+        type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2170798977272607738, guid: 87f046740a8469f469b3dffd9074fb19,
         type: 3}
       propertyPath: m_PresetInfoIsWorld
@@ -3455,6 +3467,11 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
+    - target: {fileID: 4863566862127391292, guid: 87f046740a8469f469b3dffd9074fb19,
+        type: 3}
+      propertyPath: m_text
+      value: Confirmer
+      objectReference: {fileID: 0}
     - target: {fileID: 4924425760534244298, guid: 87f046740a8469f469b3dffd9074fb19,
         type: 3}
       propertyPath: m_BlockingMask.m_Bits
@@ -3538,7 +3555,7 @@ PrefabInstance:
     - target: {fileID: 5800071733104838002, guid: 87f046740a8469f469b3dffd9074fb19,
         type: 3}
       propertyPath: m_text
-      value: continuer vers l'achat
+      value: Continuer vers l'achat
       objectReference: {fileID: 0}
     - target: {fileID: 5902907092643059444, guid: 87f046740a8469f469b3dffd9074fb19,
         type: 3}
@@ -3775,6 +3792,15 @@ PrefabInstance:
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: 2c75aa9f55fc0e64cba342f50978e097, type: 2}
+    - target: {fileID: 7332776613980651601, guid: 87f046740a8469f469b3dffd9074fb19,
+        type: 3}
+      propertyPath: m_text
+      value: 'Bienvenue
+
+        au
+
+        magasin !'
+      objectReference: {fileID: 0}
     - target: {fileID: 7371426796507321954, guid: 87f046740a8469f469b3dffd9074fb19,
         type: 3}
       propertyPath: m_SizeDelta.y
@@ -4914,9 +4940,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _goldPrefab: {fileID: 1669389532602591863, guid: e56436ff1ea1be24e86bc3fa3b4aa5ae,
     type: 3}
-  _confirmMenu: {fileID: 0}
-  _menuMenu: {fileID: 0}
-  _welcomeMenu: {fileID: 0}
+  _confirmMenu: {fileID: 354778174}
+  _menuMenu: {fileID: 2030744673}
+  _welcomeMenu: {fileID: 857736110}
   debug: 2
   Nodebug: 0
 --- !u!4 &1560626485 stripped
@@ -5269,7 +5295,7 @@ MeshCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
@@ -5502,6 +5528,12 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2.2631443, y: 1.2883632, z: 1.6413646}
   m_Center: {x: -0.6315588, y: 0.14418164, z: 0.32068235}
+--- !u!1 &2030744673 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2582091372025628649, guid: 87f046740a8469f469b3dffd9074fb19,
+    type: 3}
+  m_PrefabInstance: {fileID: 1205563877}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2053668406
 GameObject:
   m_ObjectHideFlags: 0
