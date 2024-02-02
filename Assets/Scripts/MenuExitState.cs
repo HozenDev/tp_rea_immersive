@@ -7,6 +7,6 @@ public class MenuExitState : StateMachineBehaviour
     // Start is called before the first frame update
     override public void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
-        animator.gameObject.SetActive(false);
+        //animator.gameObject.SetActive(false);
     }
 }

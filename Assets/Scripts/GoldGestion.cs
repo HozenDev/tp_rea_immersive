@@ -49,7 +49,7 @@ public class GoldGestion : MonoBehaviour
 
     public bool TryRemoveGold(int val)
     {
-        if(val < _goldValue)
+        if(val <= _goldValue)
         {
             RemoveGolds(val);
             return true;
@@ -103,17 +103,17 @@ public class GoldGestion : MonoBehaviour
         _goldValue++;
     }
 
-    private void comeBack()
+    /*private void comeBack()
     {
         _confirmMenu.SetActive(false);
         _welcomeMenu.SetActive(true);
 
-    }
+    }*/
     public void onBuy()
     {
         _menuMenu.SetActive(false);
         _confirmMenu.SetActive(true);
-        Invoke("comeBack()", 10);
+        //Invoke("comeBack()", 10);
     }
 
     public int GetGold()
