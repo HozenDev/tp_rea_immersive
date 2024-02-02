@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.031477943, g: 0.03336398, b: 0.044349857, a: 1}
+  m_IndirectSpecularColor: {r: 0.03936122, g: 0.040192056, b: 0.053345203, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -201,6 +201,37 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 358678439}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &234798274
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 234798275}
+  m_Layer: 0
+  m_Name: World
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &234798275
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 234798274}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -236.0225, y: -48.56786, z: 13.053835}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &292614830
 GameObject:
   m_ObjectHideFlags: 0
@@ -760,6 +791,11 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2119295124700317372, guid: 87f046740a8469f469b3dffd9074fb19,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -36.421
+      objectReference: {fileID: 0}
     - target: {fileID: 2520976066012844523, guid: 87f046740a8469f469b3dffd9074fb19,
         type: 3}
       propertyPath: m_AnchorMax.y
@@ -784,6 +820,21 @@ PrefabInstance:
         type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2976637465976143206, guid: 87f046740a8469f469b3dffd9074fb19,
+        type: 3}
+      propertyPath: _nbAsteroideG
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 2976637465976143206, guid: 87f046740a8469f469b3dffd9074fb19,
+        type: 3}
+      propertyPath: _distApparition
+      value: 500
+      objectReference: {fileID: 0}
+    - target: {fileID: 2976637465976143206, guid: 87f046740a8469f469b3dffd9074fb19,
+        type: 3}
+      propertyPath: _nbMaxAsteroide
+      value: 250
       objectReference: {fileID: 0}
     - target: {fileID: 3112276835850716000, guid: 87f046740a8469f469b3dffd9074fb19,
         type: 3}
@@ -844,6 +895,21 @@ PrefabInstance:
         type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6544937488959783548, guid: 87f046740a8469f469b3dffd9074fb19,
+        type: 3}
+      propertyPath: _menuMenu
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6544937488959783548, guid: 87f046740a8469f469b3dffd9074fb19,
+        type: 3}
+      propertyPath: _confirmMenu
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6544937488959783548, guid: 87f046740a8469f469b3dffd9074fb19,
+        type: 3}
+      propertyPath: _welcomeMenu
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 6672353427250932463, guid: 87f046740a8469f469b3dffd9074fb19,
         type: 3}
@@ -1040,10 +1106,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    - target: {fileID: 8625810165347657313, guid: 87f046740a8469f469b3dffd9074fb19,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -36.421
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 1133339397980302811, guid: 87f046740a8469f469b3dffd9074fb19, type: 3}
     m_RemovedGameObjects:
     - {fileID: 737864949191036408, guid: 87f046740a8469f469b3dffd9074fb19, type: 3}
     - {fileID: 462631432695616086, guid: 87f046740a8469f469b3dffd9074fb19, type: 3}
+    - {fileID: 8799065666797877721, guid: 87f046740a8469f469b3dffd9074fb19, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 1210494081503690984, guid: 87f046740a8469f469b3dffd9074fb19,
         type: 3}
@@ -2493,3 +2566,4 @@ SceneRoots:
   - {fileID: 816736863}
   - {fileID: 358678439}
   - {fileID: 320044459}
+  - {fileID: 234798275}
