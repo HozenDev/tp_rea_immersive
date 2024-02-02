@@ -20,6 +20,8 @@ public class choisir : MonoBehaviour
     public GameObject _cannonRight;
     public GameObject _cannonLeft;
 
+    public GameObject _viseAsteroide;
+
     private bool _isRadrBuy;
 
     private int totalKiloOr;
@@ -102,7 +104,7 @@ public class choisir : MonoBehaviour
             }
             for (int i = 0; i < _buyable[2]; i++)
             {
-
+                _viseAsteroide.GetComponent<asteroideMining>().upgrade();
             }
             if (_buyable[3] != 0)
             {

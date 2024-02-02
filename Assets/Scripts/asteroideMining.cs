@@ -9,7 +9,11 @@ public class asteroideMining : MonoBehaviour
     public GameObject _objetRayon;
     public GameObject _goldStock;
 
+    public GameObject _startLazer;
 
+    public int nbUpgrade;
+
+    private int level;
     private List<GameObject> _enteredAste;
     private List<GameObject> _rayons;
     private int _minabeAste = 0;
@@ -17,6 +21,8 @@ public class asteroideMining : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        nbUpgrade = 0;
+        level = 0;
         _enteredAste = new List<GameObject>();
         _rayons = new List<GameObject>();
     }
@@ -43,10 +49,28 @@ public class asteroideMining : MonoBehaviour
 
             for (int go = 0; go < _rayons.Count; go++)
             {
-                _rayons[go].GetComponent<LineRenderer>().SetPosition(0, GetComponent<Transform>().position + Vector3.forward*215 + Vector3.down * 2);
+                _rayons[go].GetComponent<LineRenderer>().SetPosition(0, _startLazer.GetComponent<Transform>().position);
                 _rayons[go].GetComponent<LineRenderer>().SetPosition(1, _enteredAste[go].GetComponent<Transform>().position);
             }
         }
+        for(; nbUpgrade>0; nbUpgrade--)
+        {
+            upgrade();
+        }
+    }
+
+    public void upgrade()
+    {
+        if(level%3 == 0)
+        {
+            GetComponent<Transform>().position = GetComponent<Transform>().position - GetComponent<Transform>().up * (float)((GetComponent<Transform>().localScale.z / 4.0) * 3.0925);
+            GetComponent<Transform>().localScale *= 2;
+        }else if(level%3 == 1)
+        {
+            _tempsDeMinageDeLingot = _tempsDeMinageDeLingot / 5.0f * 4.0f;
+        }
+        level++;
+        
     }
 
     private void OnTriggerEnter(Collider other)

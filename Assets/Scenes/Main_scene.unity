@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.018325366, g: 0.019710343, b: 0.026325952, a: 1}
+  m_IndirectSpecularColor: {r: 0.04365709, g: 0.044818856, b: 0.05955075, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -123,6 +123,12 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &32823817 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4555282427390136261, guid: 87f046740a8469f469b3dffd9074fb19,
+    type: 3}
+  m_PrefabInstance: {fileID: 1205563877}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &42686282 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1225305806568211132, guid: d92b80b508fb60e4b8caa42fb27a100c,
@@ -1051,8 +1057,13 @@ MonoBehaviour:
   texteTotalKiloOr: {fileID: 1157977633}
   texteTotalKiloOr2: {fileID: 427964730}
   texteTotalKiloOr1: {fileID: 620378016}
-  _glodStorage: {fileID: 0}
-  _totalButton: {fileID: 0}
+  _radar: {fileID: 807604103}
+  _radarButton: {fileID: 403054980}
+  _cannonRight: {fileID: 719585037}
+  _cannonLeft: {fileID: 1388898157}
+  _viseAsteroide: {fileID: 32823817}
+  _glodStorage: {fileID: 1560626483}
+  _totalButton: {fileID: 1573006203}
   _prixTeteChercheuse: 3
   _prixPlusDegats: 7
   _prixMieuxMinage: 10
@@ -1168,6 +1179,12 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 86ed54ef5fef6314bac5b2c147de9e91, type: 3}
+--- !u!1 &403054980 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1740687343650516318, guid: 87f046740a8469f469b3dffd9074fb19,
+    type: 3}
+  m_PrefabInstance: {fileID: 1205563877}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &405575524
 GameObject:
   m_ObjectHideFlags: 0
@@ -1689,6 +1706,12 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 734927808b1ca13408594425cc4c6ff4, type: 3}
+--- !u!1 &719585037 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6635675925174260812, guid: 87f046740a8469f469b3dffd9074fb19,
+    type: 3}
+  m_PrefabInstance: {fileID: 1205563877}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &727398636
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2001,7 +2024,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &807604104
 Transform:
   m_ObjectHideFlags: 0
@@ -2487,7 +2510,7 @@ MonoBehaviour:
     type: 3}
   m_PrefabInstance: {fileID: 1205563877}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 719585037}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 63fe4ba1e0a62e7468ca981451da046b, type: 3}
@@ -3074,6 +3097,11 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -36.296
       objectReference: {fileID: 0}
+    - target: {fileID: 2170798977272607738, guid: 87f046740a8469f469b3dffd9074fb19,
+        type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2265086592944811234, guid: 87f046740a8469f469b3dffd9074fb19,
         type: 3}
       propertyPath: m_Materials.Array.data[0]
@@ -3406,7 +3434,7 @@ PrefabInstance:
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1560626484}
+      objectReference: {fileID: 354029420}
     - target: {fileID: 4863566861846438046, guid: 87f046740a8469f469b3dffd9074fb19,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
@@ -3415,7 +3443,7 @@ PrefabInstance:
     - target: {fileID: 4863566861846438046, guid: 87f046740a8469f469b3dffd9074fb19,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: GoldGestion, Assembly-CSharp
+      value: choisir, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 4863566861846438046, guid: 87f046740a8469f469b3dffd9074fb19,
         type: 3}
@@ -3552,6 +3580,11 @@ PrefabInstance:
       propertyPath: _goldStock
       value: 
       objectReference: {fileID: 1560626483}
+    - target: {fileID: 6102832557717552185, guid: 87f046740a8469f469b3dffd9074fb19,
+        type: 3}
+      propertyPath: _startLazer
+      value: 
+      objectReference: {fileID: 1845131821}
     - target: {fileID: 6148714536600540219, guid: 87f046740a8469f469b3dffd9074fb19,
         type: 3}
       propertyPath: m_Type
@@ -4167,6 +4200,11 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -44.92
       objectReference: {fileID: 0}
+    - target: {fileID: 8416903039066213896, guid: 87f046740a8469f469b3dffd9074fb19,
+        type: 3}
+      propertyPath: m_BlockingMask.m_Bits
+      value: 55
+      objectReference: {fileID: 0}
     - target: {fileID: 8513479168869470386, guid: 87f046740a8469f469b3dffd9074fb19,
         type: 3}
       propertyPath: m_Range
@@ -4342,6 +4380,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 1235043264}
+    - targetCorrespondingSourceObject: {fileID: 8547185999021241678, guid: 87f046740a8469f469b3dffd9074fb19,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1845131822}
     - targetCorrespondingSourceObject: {fileID: 416970061467425438, guid: 87f046740a8469f469b3dffd9074fb19,
         type: 3}
       insertIndex: 9
@@ -4564,6 +4606,12 @@ Transform:
   m_Children: []
   m_Father: {fileID: 694937073}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1388898157 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6564447125904349100, guid: 87f046740a8469f469b3dffd9074fb19,
+    type: 3}
+  m_PrefabInstance: {fileID: 1205563877}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1461470544
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4877,6 +4925,12 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1560626482}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1573006203 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4863566861846438044, guid: 87f046740a8469f469b3dffd9074fb19,
+    type: 3}
+  m_PrefabInstance: {fileID: 1205563877}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1575218822
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5149,7 +5203,7 @@ MonoBehaviour:
     type: 3}
   m_PrefabInstance: {fileID: 1205563877}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1388898157}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 63fe4ba1e0a62e7468ca981451da046b, type: 3}
@@ -5240,6 +5294,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71d92c3f0bfbefc40b671a2e5c8a6349, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &1845131821
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1845131822}
+  m_Layer: 2
+  m_Name: debutLazerMinage
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1845131822
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1845131821}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 13.74, y: 9.08, z: -42.38}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 737176025}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1917904028
 GameObject:
   m_ObjectHideFlags: 0
