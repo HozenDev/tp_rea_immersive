@@ -17,6 +17,9 @@ public class choisir : MonoBehaviour
     public GameObject _radar;
     public GameObject _radarButton;
 
+    public GameObject _cannonRight;
+    public GameObject _cannonLeft;
+
     private bool _isRadrBuy;
 
     private int totalKiloOr;
@@ -90,10 +93,9 @@ public class choisir : MonoBehaviour
     public void onBuy()
     {
         if (_glodStorage.GetComponent<GoldGestion>().TryRemoveGold(totalKiloOr)){
-            for(int i = 0;i < _buyable[0]; i++)
-            {
 
-            }
+             _cannonLeft.GetComponent<SpaceshipCanon>().AddGuidedLaser(_buyable[0]);
+            
             for (int i = 0; i < _buyable[1]; i++)
             {
 
