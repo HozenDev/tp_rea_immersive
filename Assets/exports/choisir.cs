@@ -13,6 +13,12 @@ public class choisir : MonoBehaviour
     public TMP_Text texteTotalKiloOr;
     public TMP_Text texteTotalKiloOr2;
     public TMP_Text texteTotalKiloOr1;
+
+    public GameObject _radar;
+    public GameObject _radarButton;
+
+    private bool _isRadrBuy;
+
     private int totalKiloOr;
     private int solde;
 
@@ -37,6 +43,7 @@ public class choisir : MonoBehaviour
         {
             _buyable[i] = 0;
         }
+        _isRadrBuy = false;
     }
 
     // Update is called once per frame
@@ -55,7 +62,7 @@ public class choisir : MonoBehaviour
             case 0: totalKiloOr += _prixTeteChercheuse; break;
             case 1: totalKiloOr += _prixPlusDegats; break;
             case 2: totalKiloOr += _prixMieuxMinage; break;
-            case 3: totalKiloOr += _prixActiveRadar; break;
+            case 3: totalKiloOr += _prixActiveRadar; _radarButton.SetActive(false); break;
             default: break;
 
         }
@@ -78,5 +85,41 @@ public class choisir : MonoBehaviour
         
         //texteTotalKiloOr2.text = "solde : " +  solde + " kg";
         //texteTotalKiloOr1.text = "solde : " + solde + " kg";
+    }
+
+    public void onBuy()
+    {
+        if (_glodStorage.GetComponent<GoldGestion>().TryRemoveGold(totalKiloOr)){
+            for(int i = 0;i < _buyable[0]; i++)
+            {
+
+            }
+            for (int i = 0; i < _buyable[1]; i++)
+            {
+
+            }
+            for (int i = 0; i < _buyable[2]; i++)
+            {
+
+            }
+            if (_buyable[3] != 0)
+            {
+                _isRadrBuy = true;
+                _radar.SetActive(true);
+            }
+        }
+        else
+        {
+            if (!_isRadrBuy)
+            {
+                _radarButton.SetActive(true);
+            }
+        }
+        for (int i = 0; i < 4; i++)
+        {
+            _buyable[i] = 0;
+        }
+        totalKiloOr = 0;
+        _glodStorage.GetComponent<GoldGestion>().onBuy();
     }
 }
