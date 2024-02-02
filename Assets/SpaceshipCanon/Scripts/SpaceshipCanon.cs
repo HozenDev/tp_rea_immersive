@@ -26,6 +26,26 @@ public class SpaceshipCanon : MonoBehaviour
 
     public int _numberOfGuidedLaser = 0;
 
+    public void SetBasicDamage(float damage)
+    {
+        _basicDamage = damage;
+    }
+
+    public void SetGuidedDamage(float damage)
+    {
+        _guidedDamage = damage;
+    }
+
+    public float GetBasicDamage()
+    {
+        return _basicDamage;
+    }
+
+    public float GetGuidedDamage()
+    {
+        return _guidedDamage;
+    }
+
     public void AddGuidedLaser(int n)
     {
         _numberOfGuidedLaser += n;
