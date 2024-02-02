@@ -27,6 +27,11 @@ namespace UnityEngine.XR.Content.Interaction
             _locManager.rightHandTurnStyle = snap ? LocomotionManager.TurnStyle.Snap : LocomotionManager.TurnStyle.Smooth;
         }
 
+        public void toggleComfortMode(bool comfort)
+        {
+            _locManager.enableComfortMode = comfort;
+        }
+
         public void QuitGame()
         {
             Application.Quit();

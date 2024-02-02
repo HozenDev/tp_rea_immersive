@@ -29,6 +29,6 @@ public class WatchMenuScript : MonoBehaviour
             //_menuCanvas.SetActive(false);
         }*/
 
-        anim.SetBool("opened", Vector3.Dot(vectFromMain, mainToHead) > 0.9 && Vector3.Dot(transform.forward, _headTf.right) > 0.9);
+        anim.SetBool("opened", Vector3.Dot(vectFromMain, mainToHead) > 0.8 && Vector3.Dot(transform.forward, _headTf.right) > 0.9);
     }
 }
