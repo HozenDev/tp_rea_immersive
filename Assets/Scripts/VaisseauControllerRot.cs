@@ -6,13 +6,13 @@ public class VaisseauControllerRot : MonoBehaviour
 {
     private Transform _tf;
     
-    public Material _skb;
+    //public Material _skb;
 
     //private float _rotationX;
     private float _rotationZ;
 
     //private float _rotatedX;
-    private float _rotatedZ;
+    //private float _rotatedZ;
 
     private float _speed = 50f;
 
@@ -32,7 +32,7 @@ public class VaisseauControllerRot : MonoBehaviour
         float moveZ = _rotationZ * Time.deltaTime * _speed;
 
         //_rotatedX += moveX;
-        _rotatedZ += moveZ;
+        //_rotatedZ += moveZ;
 
         //GameObject.Find("spaceShip").GetComponent<Transform>().Rotate(Vector3.up * -moveX, Space.World);
         //GameObject.Find("Complete XR Origin").GetComponent<Transform>().Rotate(Vector3.up * moveX, Space.World);
@@ -41,7 +41,7 @@ public class VaisseauControllerRot : MonoBehaviour
 
         //_skb.SetFloat("_UVSec", _rotated);
 
-        _skb.SetFloat("_Rotation", -_rotatedZ);
+        //_skb.SetFloat("_Rotation", -_rotatedZ);
         //_skb.SetVector("_RotationAxis", new Vector4(0, 1, 0, 1));
         //_skb.SetFloat("_Rotation", -_rotatedX);
         //_skb.SetVector("_RotationAxis", new Vector4(1, 0, 0, 1));
@@ -52,6 +52,6 @@ public class VaisseauControllerRot : MonoBehaviour
 
     public void OnRightJoystickValueChangeX(float x)
     {
-        _rotationZ = x;
+        _rotationZ = -x;
     }
 }

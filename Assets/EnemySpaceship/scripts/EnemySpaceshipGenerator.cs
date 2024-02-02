@@ -104,7 +104,7 @@ public class EnemySpaceshipGenerator : MonoBehaviour
         StartCoroutine(SpaceshipCreator());
         StartCoroutine(SpaceshipDestructor());
 
-        CreateAnEnemySpaceship();
+        //CreateAnEnemySpaceship();
     }
 
     // Update is called once per frame
