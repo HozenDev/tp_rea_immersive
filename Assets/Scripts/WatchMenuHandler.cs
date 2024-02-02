@@ -34,7 +34,7 @@ namespace UnityEngine.XR.Content.Interaction
 
         public void QuitGame()
         {
-            Application.Quit();
+            SceneManager.LoadScene("StartScene");
         }
 
         public void RestartGame()
