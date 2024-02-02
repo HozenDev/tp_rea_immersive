@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.WSA;
 using static UnityEngine.GraphicsBuffer;
 
 
@@ -13,6 +14,8 @@ public class LaserCollider : MonoBehaviour
     protected Transform _tf;
     private Transform _sourceTf;
     private Transform _targetTf;
+
+    public GameObject _launcher;
 
     private Vector3 _targetPosition;
     private Vector3 _randomTargetDirection;
@@ -28,20 +31,23 @@ public class LaserCollider : MonoBehaviour
 
     public virtual void OnTriggerEnter(Collider collision)
     {
-        var tempMonoArray = collision.gameObject.GetComponents<MonoBehaviour>();
-
-        foreach (var monoBehaviour in tempMonoArray)
+        if (collision.gameObject != _launcher)
         {
-            if (monoBehaviour is IDestructable tempCollidable)
+            var tempMonoArray = collision.gameObject.GetComponents<MonoBehaviour>();
+
+            foreach (var monoBehaviour in tempMonoArray)
             {
-                //Debug.Log("Laser en collision avec: " + collision.gameObject.name);
-                tempCollidable.IDestroy();
-                tempCollidable.IHit(_damage);
+                if (monoBehaviour is IDestructable tempCollidable)
+                {
+                    //Debug.Log("Laser en collision avec: " + collision.gameObject.name);
+                    tempCollidable.IDestroy();
+                    tempCollidable.IHit(_damage);
 
-                Destroy(gameObject);
-                //StartCoroutine(DelayedDestroy());
+                    Destroy(gameObject);
+                    //StartCoroutine(DelayedDestroy());
 
-                break;
+                    break;
+                }
             }
         }
     }
@@ -73,10 +79,11 @@ public class LaserCollider : MonoBehaviour
         //_tf.position = Vector3.MoveTowards(_tf.position, _targetPosition, step);
     }
 
-    public void Init(GameObject parent, float damage, bool inaccurate = false)
+    public void Init(GameObject parent, GameObject launcher, float damage, bool inaccurate = false)
     {
         _source = GameObject.Find(parent.name);
         _target = null;
+        _launcher = launcher;
         _damage = damage;
 
         _tf = GetComponent<Transform>();
@@ -105,12 +112,13 @@ public class LaserCollider : MonoBehaviour
         _enabled = true;
     }
 
-    public void Init(GameObject parent, GameObject target, float damage, bool inaccurate = false)
+    public void Init(GameObject parent, GameObject target, GameObject launcher, float damage, bool inaccurate = false)
     {
         _tf = GetComponent<Transform>();
 
         _source = GameObject.Find(parent.name);
         _target = GameObject.Find(target.name);
+        _launcher = launcher;
 
         _damage = damage;
         

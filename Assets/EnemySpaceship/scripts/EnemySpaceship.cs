@@ -46,7 +46,7 @@ public class EnemySpaceship : MonoBehaviour, IDestructable
             if (_laserbeam == null)
             {
                 _laserbeam = Instantiate(_laserPrefab, _tf.position, _tf.rotation, _tf.parent);
-                _laserbeam.Init(gameObject, _target, _damage, true);
+                _laserbeam.Init(gameObject, _target, gameObject, _damage, true);
 
                 yield return new WaitForSeconds(_attackDelay);
             }

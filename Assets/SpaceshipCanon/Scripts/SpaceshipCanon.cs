@@ -11,6 +11,7 @@ public class SpaceshipCanon : MonoBehaviour
 
     public LaserCollider _laserPrefab;
     public LaserGuided _laserGuidedPrefab;
+    public GameObject _spaceshipTarget;
 
     public float _attackDelay = 0.5f;
 
@@ -73,7 +74,7 @@ public class SpaceshipCanon : MonoBehaviour
         LaserCollider laserbeam;
 
         laserbeam = Instantiate(_laserPrefab, _tf.position, _tf.rotation, _tf.parent);
-        laserbeam.Init(gameObject, _basicDamage);
+        laserbeam.Init(gameObject, _spaceshipTarget, _basicDamage);
     }
 
     public void LaunchGuidedLaser()
@@ -81,7 +82,7 @@ public class SpaceshipCanon : MonoBehaviour
         LaserGuided laserbeamG;
 
         laserbeamG = Instantiate(_laserGuidedPrefab, _tf.position, _tf.rotation, _world);
-        laserbeamG.Init(gameObject, _guidedDamage);
+        laserbeamG.Init(gameObject, _spaceshipTarget, _guidedDamage);
     }
 
     public IEnumerator Attack()
