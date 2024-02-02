@@ -17,7 +17,7 @@ public class VaisseauControllerTr : MonoBehaviour
     void Start()
     {
         _tf = GetComponent<Transform>();
-        //_spaceship = GameObject.Find("spaceShip").GetComponent<Transform>();
+        _spaceship = GameObject.Find("spaceShip").GetComponent<Transform>();
 
         _translationForward = 0;
         _translationUp = 0;
@@ -29,9 +29,9 @@ public class VaisseauControllerTr : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        _tf.Translate(Vector3.forward * (_translationForward * Time.deltaTime * _speed), Space.World);
-        _tf.Translate(Vector3.up * (_translationUp * Time.deltaTime * _speed), Space.World);
-        _tf.Translate(Vector3.right * (_translationRight * Time.deltaTime * _speed), Space.World);
+        _tf.Translate(Vector3.forward * (_translationForward * Time.deltaTime * _speed), _spaceship);
+        _tf.Translate(Vector3.up * (_translationUp * Time.deltaTime * _speed), _spaceship);
+        _tf.Translate(Vector3.right * (_translationRight * Time.deltaTime * _speed), _spaceship);
     }
 
 
@@ -41,7 +41,7 @@ public class VaisseauControllerTr : MonoBehaviour
     /// <param name="y">The joystick's Y value</param>
     public void OnRightJoystickValueChangeY(float y)
     {
-        _translationUp = -y;
+        _translationUp = y;
     }
 
     public void OnLeftJoystickValueChangeY(float y)
