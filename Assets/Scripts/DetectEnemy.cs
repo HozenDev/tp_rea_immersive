@@ -2,12 +2,12 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
+using UnityEditor.EventSystems;
 using UnityEngine;
 
 public class DetectEnemy : MonoBehaviour
 {
     private List<EnemySpaceship> _enemy;
-    private int _numberOfEnemies = 0;
 
     private void OnTriggerEnter(Collider other)
     {
@@ -16,7 +16,6 @@ public class DetectEnemy : MonoBehaviour
         {
             Debug.Log("Ennemi perçu");
             _enemy.Add(es);
-            _numberOfEnemies++;
         }
     }
 
@@ -26,14 +25,13 @@ public class DetectEnemy : MonoBehaviour
         if (es != null)
         {
             Debug.Log("Ennemi disparu");
-            _enemy.Remove(es);
-            _numberOfEnemies--;
+            RemoveEnemy(es);
         }
     }
 
     public EnemySpaceship GetEnemy()
     {
-        if (_numberOfEnemies > 0)
+        if (_enemy.Count > 0)
         {
             return _enemy.First();
         }
@@ -42,7 +40,18 @@ public class DetectEnemy : MonoBehaviour
 
     public void RemoveEnemy()
     {
-        _enemy.Remove(_enemy.First());
+        if (_enemy.Count > 0)
+        {
+            _enemy.Remove(_enemy.First());
+        }
+    }
+
+    public void RemoveEnemy(EnemySpaceship enemy)
+    {
+        if (_enemy.Count > 0)
+        {
+            _enemy.Remove(enemy);
+        }
     }
 
     // Start is called before the first frame update
@@ -54,6 +63,6 @@ public class DetectEnemy : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        _enemy.RemoveAll(x => !x);
     }
 }

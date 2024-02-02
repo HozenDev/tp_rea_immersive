@@ -57,7 +57,7 @@ public class EnemySpaceshipGenerator : MonoBehaviour
             if (es.isDead()) //Destroy l'arrow correspondant
             {
                 _listOfEnemies.Remove(es);
-                Destroy(es.gameObject);
+                es.IDestroy();
                 GameObject arr = _arrowList[i];
                 _arrowList.Remove(arr);
                 Destroy(arr);

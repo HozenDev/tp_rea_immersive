@@ -5,6 +5,7 @@ using UnityEngine;
 public class SpaceshipTarget : MonoBehaviour, IDestructable
 {
     public int _life = 100;
+    public AudioSource _hitSE;
 
     public void IDestroy()
     {
@@ -16,7 +17,13 @@ public class SpaceshipTarget : MonoBehaviour, IDestructable
 
     public void IHit(float damage)
     {
+        if (_hitSE != null) _hitSE.Play();
         _life -= (int) damage;
+    }
+
+    public bool isDead()
+    {
+        return _life <= 0;
     }
 
     // Start is called before the first frame update

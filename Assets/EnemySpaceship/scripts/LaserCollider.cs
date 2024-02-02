@@ -25,9 +25,8 @@ public class LaserCollider : MonoBehaviour
 
     // Audio members
     public AudioSource _launchSE = null;
-    public AudioSource _hitSE = null;
 
-    private void OnTriggerEnter(Collider collision)
+    public virtual void OnTriggerEnter(Collider collision)
     {
         var tempMonoArray = collision.gameObject.GetComponents<MonoBehaviour>();
 
@@ -36,19 +35,18 @@ public class LaserCollider : MonoBehaviour
             if (monoBehaviour is IDestructable tempCollidable)
             {
                 //Debug.Log("Laser en collision avec: " + collision.gameObject.name);
-                tempCollidable.IDestroy();
+                //tempCollidable.IDestroy();
                 tempCollidable.IHit(_damage);
 
-                if (_hitSE != null) _hitSE.Play();
-
-                StartCoroutine(DelayedDestroy());
+                Destroy(gameObject);
+                //StartCoroutine(DelayedDestroy());
 
                 break;
             }
         }
     }
 
-    private IEnumerator DelayedDestroy()
+    public IEnumerator DelayedDestroy()
     {
         gameObject.transform.localScale = new Vector3(0, 0, 0);
         yield return new WaitForSeconds(2f);
@@ -63,7 +61,7 @@ public class LaserCollider : MonoBehaviour
         if (_sourceTf != null && Vector3.Distance(_tf.position, _sourceTf.position) > _maxDistance)
         {
             //Debug.Log("Cible NON touchée");
-            StartCoroutine(DelayedDestroy());
+            Destroy(gameObject);
         }
     }
 

@@ -15,7 +15,8 @@ public class LaserGuided : LaserCollider
 
         if (target != null)
         {
-            Vector3 targetPosition = target.transform.GetChild(0).position;
+            Vector3 targetPosition = target.transform.position;
+            targetPosition.y += 10;
 
             _tf.LookAt(targetPosition);
             _tf.Rotate(new Vector3(90, 0, 0));

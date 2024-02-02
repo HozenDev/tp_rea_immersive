@@ -7,4 +7,6 @@ public interface IDestructable
     public void IDestroy();
 
     public void IHit(float damage);
+
+    public bool isDead();
 }

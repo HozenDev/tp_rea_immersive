@@ -7,6 +7,8 @@ public class EnemySpaceship : MonoBehaviour, IDestructable
 {
     public GameObject _target;
 
+    public AudioSource _hitSE;
+
     private Transform _targetTransform;
     private Transform _tf;
     private Transform _tfForRotation;
@@ -64,19 +66,20 @@ public class EnemySpaceship : MonoBehaviour, IDestructable
 
     public void IDestroy()
     {
-        /*
-        if (_life == 0)
-        {
-            // destroy this spaceship from the scene
-            Destroy(gameObject);
-        }
-        */
+        StartCoroutine(DelayedDestroy());
+        //Destroy(gameObject);
+    }
 
-        // Destroy handle in generator
+    public IEnumerator DelayedDestroy()
+    {
+        gameObject.transform.localScale = new Vector3(0, 0, 0);
+        yield return new WaitForSeconds(1f);
+        Destroy(gameObject);
     }
 
     public void IHit(float damage)
     {
+        if (_hitSE != null) _hitSE.Play();
         _life -= (int) damage;
     }
 
