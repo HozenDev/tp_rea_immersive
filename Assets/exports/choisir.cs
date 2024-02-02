@@ -99,10 +99,12 @@ public class choisir : MonoBehaviour
         if (_glodStorage.GetComponent<GoldGestion>().TryRemoveGold(totalKiloOr)){
 
              _cannonLeft.GetComponent<SpaceshipCanon>().AddGuidedLaser(_buyable[0]);
-            
+            _cannonRight.GetComponent<SpaceshipCanon>().AddGuidedLaser(_buyable[0]);
+
             for (int i = 0; i < _buyable[1]; i++)
             {
-
+                _cannonLeft.GetComponent<SpaceshipCanon>().upgradeDamage();
+                _cannonRight.GetComponent<SpaceshipCanon>().upgradeDamage();
             }
             for (int i = 0; i < _buyable[2]; i++)
             {
