@@ -15,7 +15,7 @@ public class SpaceshipCanon : MonoBehaviour
     public float _attackDelay = 0.5f;
 
     public float _basicDamage = 2.0f;
-    public float _guidedDamage = 1.0f;
+    public float _guidedDamage = 10.0f;
 
     public InputActionProperty _triggerAction;
     public Animator _handAnimator;
@@ -127,11 +127,5 @@ public class SpaceshipCanon : MonoBehaviour
     void Update()
     {
 
-    }
-
-    public void upgradeDamage()
-    {
-        _basicDamage *= 1.5f;
-        _guidedDamage *= 1.5f;
     }
 }

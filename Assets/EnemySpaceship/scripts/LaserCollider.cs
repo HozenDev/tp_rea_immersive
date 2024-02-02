@@ -35,7 +35,7 @@ public class LaserCollider : MonoBehaviour
             if (monoBehaviour is IDestructable tempCollidable)
             {
                 //Debug.Log("Laser en collision avec: " + collision.gameObject.name);
-                tempCollidable.IDestroy();
+                //tempCollidable.IDestroy();
                 tempCollidable.IHit(_damage);
 
                 Destroy(gameObject);
