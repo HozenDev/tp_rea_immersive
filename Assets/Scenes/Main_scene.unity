@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.03936122, g: 0.040192056, b: 0.053345203, a: 1}
+  m_IndirectSpecularColor: {r: 0.043663032, g: 0.04482539, b: 0.059559315, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -1910,6 +1910,11 @@ PrefabInstance:
       propertyPath: _world
       value: 
       objectReference: {fileID: 1917904029}
+    - target: {fileID: 90889700239555815, guid: 87f046740a8469f469b3dffd9074fb19,
+        type: 3}
+      propertyPath: _spaceshipTarget
+      value: 
+      objectReference: {fileID: 82177912}
     - target: {fileID: 93530932827251901, guid: 87f046740a8469f469b3dffd9074fb19,
         type: 3}
       propertyPath: m_HoverExited.m_PersistentCalls.m_Calls.Array.size
@@ -2250,6 +2255,11 @@ PrefabInstance:
       propertyPath: _world
       value: 
       objectReference: {fileID: 1917904029}
+    - target: {fileID: 454254752264781575, guid: 87f046740a8469f469b3dffd9074fb19,
+        type: 3}
+      propertyPath: _spaceshipTarget
+      value: 
+      objectReference: {fileID: 82177912}
     - target: {fileID: 507679685509814425, guid: 87f046740a8469f469b3dffd9074fb19,
         type: 3}
       propertyPath: m_BlockingMask.m_Bits
