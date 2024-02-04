@@ -952,15 +952,16 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Pilotez le vaisseau depuis le poste de commandement.\r\nLe joystick gauche
     permet un d\xE9placement lat\xE9ral, le droit permet de tourner et de se d\xE9placer
-    verticalement.\n\nD\xE9placement naturel ou t\xE9l\xE9portation dans le vaisseau.\n\nUn
-    vaisseau pirate attaque apr\xE8s 2 minutes. D\xE9truisez-le avec vos lasers (g\xE2chette
-    en tenant un des joysticks du vaisseau) sans subir dix lasers !\n\nMinez les
-    gros ast\xE9ro\xEFdes dor\xE9s avec le laser pour des lingots toutes les 5 secondes
-    (le minage est automatique).\n\nAchetez des am\xE9liorations avec vos lingots
-    !\nLaser \xE0 t\xEAte chercheuse (3 lingots): Cible l'ennemi automatiquement.\nLasers
-    am\xE9lior\xE9s (7 lingots) : Plus de d\xE9g\xE2ts.\nMinage am\xE9lior\xE9 (10
-    lingots) : Meilleure port\xE9e et vitesse de minage.\nRadar (20 lingots) : Un
-    radar qui d\xE9tecte les ast\xE9ro\xEFdes dor\xE9s et les ennemis.\n"
+    verticalement.\nMontre galactique en mettant sa main gauche paume vers le bas.\nD\xE9placement
+    naturel ou t\xE9l\xE9portation dans le vaisseau.\n\nUn vaisseau pirate attaque
+    apr\xE8s 2 minutes. D\xE9truisez-le avec vos lasers (g\xE2chette en tenant un
+    des joysticks du vaisseau) sans subir dix lasers !\n\nMinez les gros ast\xE9ro\xEFdes
+    dor\xE9s avec le laser pour des lingots toutes les 5 secondes (le minage est
+    automatique).\n\nAchetez des am\xE9liorations avec vos lingots !\nLaser \xE0
+    t\xEAte chercheuse (3 lingots): Cible l'ennemi automatiquement.\nLasers am\xE9lior\xE9s
+    (7 lingots) : Plus de d\xE9g\xE2ts.\nMinage am\xE9lior\xE9 (10 lingots) : Meilleure
+    port\xE9e et vitesse de minage.\nRadar (20 lingots) : Un radar qui d\xE9tecte
+    les ast\xE9ro\xEFdes dor\xE9s et les ennemis.\n"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
