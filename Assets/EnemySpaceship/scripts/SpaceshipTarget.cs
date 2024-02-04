@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class SpaceshipTarget : MonoBehaviour, IDestructable
 {
@@ -15,10 +16,8 @@ public class SpaceshipTarget : MonoBehaviour, IDestructable
 
     public void IDestroy()
     {
-        if (_life <= 1)
-        {
-            Debug.Log("Fin de la partie");
-        }
+        Debug.Log("Fin de la partie");
+        SceneManager.LoadScene("StartScene");
     }
 
     public void IHit(float damage)
@@ -29,6 +28,7 @@ public class SpaceshipTarget : MonoBehaviour, IDestructable
         _lifeBar.anchoredPosition = _lifePos;
         _lifeBar.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, _life * 10);
         _lifeText.text = "Life : " + _life + "/" + 10;
+        if (_life < 1) IDestroy();
     }
 
     public bool isDead()
