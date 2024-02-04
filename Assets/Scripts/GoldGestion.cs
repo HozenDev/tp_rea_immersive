@@ -98,7 +98,8 @@ public class GoldGestion : MonoBehaviour
             GetComponent<Transform>().position 
             + GetComponent<Transform>().up*((_sizeY + _goldSizeY)/2 + haut*_goldSizeY)
             + GetComponent<Transform>().forward*(y*(((ispair)?_goldSizeX * 1.05f : (_goldSizeY * 2.2f) ) ) + (_goldSizeY / 4 * 3))
-            + GetComponent<Transform>().right*(x* (((!ispair) ? _goldSizeX * 1.05f : _goldSizeY * 2.2f) )), (!ispair)?Quaternion.identity: Quaternion.Euler(0, 90, 0));
+            + GetComponent<Transform>().right*(x* (((!ispair) ? _goldSizeX * 1.05f : _goldSizeY * 2.2f) )), (!ispair)?Quaternion.identity: Quaternion.Euler(0, 90, 0),
+            transform);
         _goldIngot.Add(justCreated);
         _goldValue++;
     }
