@@ -950,17 +950,17 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Commande du Vaisseau: Pilotez depuis le poste de commandement.\r\nEnvironnement:
-    Dortoirs, soute, personnalisez votre vaisseau.\r\nD\xE9placement: Libre ou t\xE9l\xE9portation.\r\nEnnemi:
-    Un vaisseau pirate attaque apr\xE8s 2 minutes.\r\nObjectif: D\xE9truisez-le avec
-    3 torpilles, \xE9vitez 10 tirs.\r\nInterface: Surveillez la vie du vaisseau et
-    personnalisez l'interface.\r\nAst\xE9ro\xEFdes: Minez avec le laser pour des
-    lingots toutes les 5 secondes.\r\nTechnicien PNJ: Achetez des am\xE9liorations
-    avec vos lingots.\r\nTorpille Am\xE9lior\xE9e (3 lingots): Une torpille pour
-    d\xE9truire.\r\nFocale Am\xE9lior\xE9e (20 lingots): Port\xE9e du laser augment\xE9e.\r\r\nCommerce:
-    Utilisez les lingots pour les am\xE9liorations.\r\n\xC9quilibre: Assurez-vous
-    d'avoir assez de lingots dans la soute.\r\nPr\xE9parez-vous pour l'aventure avec
-    Starfield !"
+  m_text: "Pilotez le vaisseau depuis le poste de commandement.\r\nLe joystick gauche
+    permet un d\xE9placement lat\xE9ral, le droit permet de tourner et de se d\xE9placer
+    verticalement.\n\nD\xE9placement naturel ou t\xE9l\xE9portation dans le vaisseau.\n\nUn
+    vaisseau pirate attaque apr\xE8s 2 minutes. D\xE9truisez-le avec vos lasers (g\xE2chette
+    en tenant un des joysticks du vaisseau) sans subir dix lasers !\n\nMinez les
+    gros ast\xE9ro\xEFdes dor\xE9s avec le laser pour des lingots toutes les 5 secondes
+    (le minage est automatique).\n\nAchetez des am\xE9liorations avec vos lingots
+    !\nLaser \xE0 t\xEAte chercheuse (3 lingots): Cible l'ennemi automatiquement.\nLasers
+    am\xE9lior\xE9s (7 lingots) : Plus de d\xE9g\xE2ts.\nMinage am\xE9lior\xE9 (10
+    lingots) : Meilleure port\xE9e et vitesse de minage.\nRadar (20 lingots) : Un
+    radar qui d\xE9tecte les ast\xE9ro\xEFdes dor\xE9s et les ennemis.\n"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1023,7 +1023,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: -21.366714, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
